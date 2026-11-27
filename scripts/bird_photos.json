@@ -120,5 +120,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cicadabird_fem_kobble.JPG",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "Strepera graculina": {
+    "image": "images/strepera-graculina.jpg",
+    "author": "D. Gordon E. Robertson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pied_Currawong,_Blue_Mountains.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   }
 }
