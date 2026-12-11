@@ -1,0 +1,3238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>North Pine River - BirdNET Live Report</title>
+<script>document.documentElement.classList.add('player-js');</script>
+
+<style>
+:root {
+  --bg: #f7f7f9;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --text: #1f2328;
+  --text-muted: #5d6470;
+  --border: #e2e5ea;
+  --primary: #0d6efd;
+  --primary-dim: #0d6efd22;
+  --accent: #ff8a3d;
+  --score-high: #2ea043;
+  --score-mid: #d29922;
+  --score-low: #cf222e;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.06);
+  --shadow-lg: 0 2px 8px rgba(0,0,0,.07), 0 8px 24px rgba(0,0,0,.1);
+  --tr: .15s ease;
+  --r: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --surface: #1c2026;
+    --surface-2: #232831;
+    --text: #e6e8eb;
+    --text-muted: #9aa0a8;
+    --border: #2a2f38;
+    --primary: #4f9bff;
+    --primary-dim: #4f9bff22;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px rgba(0,0,0,.35);
+    --shadow-lg: 0 2px 8px rgba(0,0,0,.45), 0 8px 24px rgba(0,0,0,.5);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+  padding: 24px 16px 64px;
+}
+.container { max-width: 960px; margin: 0 auto; }
+
+/* -- Header ------------------------------------------------- */
+header.report {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+header.report h1 {
+  margin: 0 0 2px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+header.report .subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+}
+.stats-bar strong { color: var(--text); }
+.stat-sep { color: var(--border); opacity: .7; }
+
+/* -- Meta grid ---------------------------------------------- */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 24px;
+}
+.meta-item .label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+.meta-item .value { font-size: 14px; font-weight: 500; }
+
+/* -- Card shell --------------------------------------------- */
+section.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+section.card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.section-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0;
+}
+
+/* -- Map ---------------------------------------------------- */
+#map {
+  height: 380px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.map-fallback {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 1px dashed var(--border);
+}
+.map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.map-head h2 { margin: 0; }
+/* Escape hatch that never depends on tiles loading. */
+.map-osm-link { font-size: 13px; white-space: nowrap; }
+/* Shown only when tiles actually fail; see initMap(). */
+.notice {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notice.show { display: block; }
+.notice b { color: var(--text); }
+
+/* -- Timeline chart ----------------------------------------- */
+#timeline-canvas { display: block; width: 100%; border-radius: 6px; }
+.chart-summary {
+  margin: -4px 0 10px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* -- Toolbar ------------------------------------------------ */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.toolbar-search {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 260px;
+}
+.toolbar-search input {
+  width: 100%;
+  padding: 6px 10px 6px 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--tr), box-shadow var(--tr);
+  font-family: inherit;
+}
+.toolbar-search input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-dim);
+}
+.search-ico {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  width: 14px;
+  height: 14px;
+}
+.sort-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.sort-group label { margin-right: 2px; user-select: none; }
+.sort-btn, .action-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: inherit;
+  line-height: 1.5;
+  transition: background var(--tr), color var(--tr), border-color var(--tr);
+}
+.sort-btn:hover, .action-btn:hover {
+  background: var(--primary-dim);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.sort-btn.active {
+  background: var(--primary-dim);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+}
+.toolbar-actions { display: flex; gap: 6px; margin-left: auto; }
+.det-counter {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* -- Detection cards ---------------------------------------- */
+#detection-list { display: flex; flex-direction: column; gap: 10px; }
+.detection {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow var(--tr);
+}
+.detection:hover { box-shadow: var(--shadow-lg); }
+.det-header {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  align-items: start;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--tr);
+}
+.det-header:hover { background: var(--surface-2); }
+.det-thumb {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.det-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.det-thumb .placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 10px; text-align: center; padding: 6px;
+}
+.det-info { min-width: 0; }
+.det-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.det-title .common { font-size: 16px; font-weight: 600; }
+.det-title .sci { font-size: 12px; color: var(--text-muted); font-style: italic; }
+.det-title .birdnet-id { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.det-stats {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.links { display: flex; gap: 6px; flex-wrap: wrap; }
+.links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary-dim);
+  font-weight: 500;
+  transition: opacity var(--tr);
+}
+.links a:hover { opacity: .75; text-decoration: underline; }
+.det-chevron {
+  align-self: flex-start;
+  margin-top: 6px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+  transition: transform var(--tr), color var(--tr);
+  flex-shrink: 0;
+}
+.detection.collapsed .det-chevron { transform: rotate(-90deg); }
+.det-body {
+  border-top: 1px solid var(--border);
+}
+.detection.collapsed .det-body { display: none; }
+
+/* -- Score / count pills ------------------------------------ */
+.score {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+  color: white;
+  background: var(--score-mid);
+}
+.score.high { background: var(--score-high); }
+.score.low  { background: var(--score-low); }
+.count-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* -- Occurrences -------------------------------------------- */
+.occurrences {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px 10px;
+}
+.occurrence {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.occurrence:last-child { border-bottom: none; }
+.occ-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.occ-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 62px;
+  flex-shrink: 0;
+}
+.occ-player {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 180px;
+}
+.native-audio { width: 100%; height: 32px; }
+.player-js .native-audio { display: none; }
+.audio-player { width: 100%; }
+.custom-player { display: none; }
+.player-js .custom-player {
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.player-btn {
+  min-width: 54px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font: 600 12px/1 system-ui, sans-serif;
+}
+.player-range {
+  --pct: 0%;
+  width: 100%;
+  min-width: 80px;
+  accent-color: var(--primary);
+  background: linear-gradient(to right, var(--primary) var(--pct), var(--border) var(--pct));
+}
+.player-time {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 72px;
+  text-align: right;
+}
+.occ-confirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--primary-dim);
+  color: var(--primary);
+}
+/* Rejected pill. Same shape as .occ-confirmed but tinted with the low-score
+   red so a reviewer's "this ID is wrong" reads as the opposite verdict at a
+   glance. Unreviewed occurrences get no pill at all — silence is the honest
+   encoding for a detection nobody has judged. */
+.occ-rejected {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #cf222e22;
+  color: var(--score-low);
+}
+/* Heard / seen pill on manually-entered occurrences. Neutral surface
+   rather than the primary tint used by .occ-confirmed, so provenance
+   reads as secondary to the confirm state. */
+.occ-evidence {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.occ-note {
+  margin-top: 6px;
+  padding: 5px 10px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--primary);
+  border-radius: 0 6px 6px 0;
+  font-size: 12px;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* -- Empty state -------------------------------------------- */
+.empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 28px;
+}
+
+/* -- Map markers -------------------------------------------- */
+.species-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  background-size: cover;
+  background-position: center;
+  background-color: var(--surface-2);
+}
+.species-pin.fallback { background-color: #ff8a3d; }
+.popup-card { display: flex; gap: 8px; align-items: center; min-width: 180px; }
+.popup-card img { width: 60px; height: 40px; object-fit: cover; border-radius: 4px; }
+.popup-card .pop-body b { display: block; font-size: 13px; }
+.popup-card .pop-body i { color: #666; font-size: 11px; display: block; }
+.popup-card .pop-body span { font-size: 12px; }
+
+/* -- Footer ------------------------------------------------- */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 36px;
+  line-height: 2;
+}
+footer a { color: var(--primary); text-decoration: none; }
+.footer-context {
+  text-align: left;
+  max-width: 960px;
+  margin: 0 auto 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.45;
+}
+.footer-context h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer-context-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 16px;
+}
+.footer-context-item .label {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.footer-context-item .value {
+  color: var(--text);
+  font-size: 12px;
+}
+
+/* -- Print -------------------------------------------------- */
+@media print {
+  body { background: white; padding: 12px; }
+  section.card, header.report, .detection { box-shadow: none !important; }
+  #map, .map-fallback, #timeline-section { display: none !important; }
+  audio, .toolbar { display: none !important; }
+  /* Browser-specific troubleshooting hints are meaningless on paper. */
+  .notice { display: none !important; }
+  .detection.collapsed .det-body { display: block !important; }
+}
+
+/* -- Responsive --------------------------------------------- */
+@media (max-width: 560px) {
+  .det-header { grid-template-columns: 88px 1fr auto; }
+  .det-thumb { width: 88px; height: 60px; }
+  .toolbar-search { max-width: 100%; }
+  .sort-group { display: none; }
+  .player-js .custom-player { grid-template-columns: auto 1fr; }
+  .player-time { grid-column: 1 / -1; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="report">
+  <h1>North Pine River</h1>
+  <div class="subtitle">Live session &middot; Saturday, December 12, 2026 05:39 &middot; 4m 44s</div>
+  <div class="stats-bar"><span><strong>180</strong> detections</span><span class="stat-sep">&middot;</span><span><strong>34</strong> species</span><span class="stat-sep">&middot;</span><span>Max <strong>100%</strong> confidence</span><span class="stat-sep">&middot;</span><span>Top: <strong>Torresian Crow</strong></span></div>
+  <div class="meta-grid"><div class="meta-item"><span class="label">Location</span><span class="value">Brisbane, Queensland, Australia</span></div>
+    <div class="meta-item"><span class="label">Coordinates</span><span class="value">-27.2720, 152.9713, 1.9 m</span></div>
+    <div class="meta-item"><span class="label">Temperature</span><span class="value">29.7 deg C</span></div>
+    <div class="meta-item"><span class="label">Wind</span><span class="value">0.5 m/s N</span></div>
+    <div class="meta-item"><span class="label">Precipitation</span><span class="value">0.0 mm</span></div>
+    <div class="meta-item"><span class="label">Cloud cover</span><span class="value">7 %</span></div>
+    <div class="meta-item"><span class="label">Detections</span><span class="value">180</span></div>
+    <div class="meta-item"><span class="label">Species</span><span class="value">34</span></div></div>
+</header>
+
+<section class="card" id="timeline-section">
+  <h2>Detection timeline</h2>
+  <div class="chart-summary" id="timeline-summary"></div>
+  <canvas id="timeline-canvas" style="width:100%"></canvas>
+</section>
+
+
+
+<section class="card">
+  <h2>Full recording</h2>
+  <div class="audio-player"><audio class="native-audio" controls preload="none" src="BirdNET_Live_2026-12-12_05-39-02_%2327_North_Pine_River.flac"></audio><div class="custom-player" aria-hidden="false"><button class="player-btn" type="button" aria-pressed="false">Play</button><input class="player-range" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback position"><span class="player-time">0:00 / --:--</span></div></div>
+  <div class="notice audio-notice"></div>
+</section>
+
+<section class="card">
+  <h2>Detections <span class="section-badge">180 total &middot; 34 species</span></h2>
+  <div class="notice audio-notice"></div>
+  <div class="toolbar">
+    <div class="toolbar-search">
+      <svg class="search-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="6.5" cy="6.5" r="4.5"/>
+        <line x1="10.2" y1="10.2" x2="14" y2="14"/>
+      </svg>
+      <input type="search" id="species-search" placeholder="Search species..." autocomplete="off">
+    </div>
+    <div class="sort-group">
+      <label>Sort:</label>
+      <button class="sort-btn active" data-sort="conf">Confidence</button>
+      <button class="sort-btn" data-sort="time">First detected</button>
+      <button class="sort-btn" data-sort="count">Count</button>
+      <button class="sort-btn" data-sort="az">A-Z</button>
+    </div>
+    <div class="toolbar-actions">
+      <button class="action-btn" id="expand-all">Expand all</button>
+      <button class="action-btn" id="collapse-all">Collapse all</button>
+    </div>
+  </div>
+  <div class="det-counter" id="det-counter">34 species</div>
+  <div id="detection-list"><div class="detection collapsed" data-sci="cracticus torquatus" data-birdnet-id="BN02722" data-common="grey butcherbird" data-count="17" data-conf="0.9984" data-has-audio="0" data-time="1797017942529">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb" alt="Grey Butcherbird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Grey Butcherbird</span>
+        <span class="sci">Cracticus torquatus</span>
+        <span class="birdnet-id">BN02722</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">100%</span>
+        <span class="count-pill">17 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/grybut1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/204497" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Grey_butcherbird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:10</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+3:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:44</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+2:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:43</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+0:41</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:10</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+0:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:27</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+2:25</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:02</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:28</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+4:26</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:21</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+1:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">91%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:53</span>
+          <span class="score high">82%</span>
+          <span style="color:var(--text-muted)">+1:51</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:18</span>
+          <span class="score high">81%</span>
+          <span style="color:var(--text-muted)">+2:16</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:44</span>
+          <span class="score high">81%</span>
+          <span style="color:var(--text-muted)">+3:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:16</span>
+          <span class="score ">67%</span>
+          <span style="color:var(--text-muted)">+4:14</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:00</span>
+          <span class="score ">67%</span>
+          <span style="color:var(--text-muted)">+3:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:10</span>
+          <span class="score ">64%</span>
+          <span style="color:var(--text-muted)">+1:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:22</span>
+          <span class="score ">57%</span>
+          <span style="color:var(--text-muted)">+4:20</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:58</span>
+          <span class="score ">55%</span>
+          <span style="color:var(--text-muted)">+3:56</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="manorina melanocephala" data-birdnet-id="BN05647" data-common="noisy miner" data-count="10" data-conf="0.9982" data-has-audio="0" data-time="1797017942529">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb" alt="Noisy Miner" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Noisy Miner</span>
+        <span class="sci">Manorina melanocephala</span>
+        <span class="birdnet-id">BN05647</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">100%</span>
+        <span class="count-pill">10 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/noimin1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/12231" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Noisy_miner" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:34</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+3:32</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:10</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+3:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:02</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:09</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+1:07</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:42</span>
+          <span class="score high">95%</span>
+          <span style="color:var(--text-muted)">+0:40</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:30</span>
+          <span class="score high">92%</span>
+          <span style="color:var(--text-muted)">+2:28</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:50</span>
+          <span class="score high">92%</span>
+          <span style="color:var(--text-muted)">+2:48</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:44</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+1:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score ">65%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:24</span>
+          <span class="score ">50%</span>
+          <span style="color:var(--text-muted)">+2:22</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="geopelia humeralis" data-birdnet-id="BN04132" data-common="bar-shouldered dove" data-count="10" data-conf="0.9979" data-has-audio="0" data-time="1797017944519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb" alt="Bar-shouldered Dove" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Bar-shouldered Dove</span>
+        <span class="sci">Geopelia humeralis</span>
+        <span class="birdnet-id">BN04132</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">100%</span>
+        <span class="count-pill">10 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/basdov1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/3610" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Bar-shouldered_dove" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:29</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+3:27</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:31</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+2:29</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:12</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+4:10</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:18</span>
+          <span class="score high">95%</span>
+          <span style="color:var(--text-muted)">+0:16</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:04</span>
+          <span class="score high">92%</span>
+          <span style="color:var(--text-muted)">+0:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:12</span>
+          <span class="score high">84%</span>
+          <span style="color:var(--text-muted)">+2:10</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">76%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:36</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+0:34</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:44</span>
+          <span class="score ">70%</span>
+          <span style="color:var(--text-muted)">+0:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:35</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+1:33</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="gymnorhina tibicen" data-birdnet-id="BN04391" data-common="australian magpie" data-count="15" data-conf="0.9974" data-has-audio="0" data-time="1797017942529">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb" alt="Australian Magpie" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Australian Magpie</span>
+        <span class="sci">Gymnorhina tibicen</span>
+        <span class="birdnet-id">BN04391</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">100%</span>
+        <span class="count-pill">15 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/ausmag2" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8575" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Australian_magpie" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:33</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+2:31</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:09</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+1:07</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:14</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+0:12</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:44</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+1:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:28</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+1:26</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:40</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+3:38</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:58</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:56</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:17</span>
+          <span class="score high">98%</span>
+          <span style="color:var(--text-muted)">+4:15</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:02</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+0:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:20</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+2:18</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:13</span>
+          <span class="score high">90%</span>
+          <span style="color:var(--text-muted)">+3:11</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:48</span>
+          <span class="score high">89%</span>
+          <span style="color:var(--text-muted)">+2:46</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:00</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+3:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:49</span>
+          <span class="score ">52%</span>
+          <span style="color:var(--text-muted)">+0:47</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="meliphaga lewinii" data-birdnet-id="BN05854" data-common="lewin&#39;s honeyeater" data-count="8" data-conf="0.9960" data-has-audio="0" data-time="1797017943519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb" alt="Lewin&#39;s Honeyeater" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Lewin&#39;s Honeyeater</span>
+        <span class="sci">Meliphaga lewinii</span>
+        <span class="birdnet-id">BN05854</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">100%</span>
+        <span class="count-pill">8 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/lewhon1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/12305" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Lewin&#39;s_honeyeater" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:01</span>
+          <span class="score high">100%</span>
+          <span style="color:var(--text-muted)">+2:59</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:34</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:32</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:21</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+2:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:30</span>
+          <span class="score high">98%</span>
+          <span style="color:var(--text-muted)">+3:28</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:12</span>
+          <span class="score high">98%</span>
+          <span style="color:var(--text-muted)">+4:10</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:03</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+0:01</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:28</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+4:26</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="trichoglossus moluccanus" data-birdnet-id="BN10302" data-common="rainbow lorikeet" data-count="13" data-conf="0.9937" data-has-audio="0" data-time="1797017942529">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb" alt="Rainbow Lorikeet" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Rainbow Lorikeet</span>
+        <span class="sci">Trichoglossus moluccanus</span>
+        <span class="birdnet-id">BN10302</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">99%</span>
+        <span class="count-pill">13 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/railor5" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/980095" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Rainbow_lorikeet" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:49</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+1:47</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:02</span>
+          <span class="score high">98%</span>
+          <span style="color:var(--text-muted)">+0:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:13</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+4:11</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:05</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+3:03</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:10</span>
+          <span class="score high">90%</span>
+          <span style="color:var(--text-muted)">+1:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:37</span>
+          <span class="score high">76%</span>
+          <span style="color:var(--text-muted)">+3:35</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:43</span>
+          <span class="score high">76%</span>
+          <span style="color:var(--text-muted)">+0:41</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:47</span>
+          <span class="score high">74%</span>
+          <span style="color:var(--text-muted)">+2:45</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:44</span>
+          <span class="score ">50%</span>
+          <span style="color:var(--text-muted)">+1:42</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:47</span>
+          <span class="score ">50%</span>
+          <span style="color:var(--text-muted)">+1:45</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:34</span>
+          <span class="score ">45%</span>
+          <span style="color:var(--text-muted)">+0:32</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:27</span>
+          <span class="score ">45%</span>
+          <span style="color:var(--text-muted)">+0:25</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="cacatua galerita" data-birdnet-id="BN01344" data-common="sulphur-crested cockatoo" data-count="2" data-conf="0.9931" data-has-audio="0" data-time="1797018112519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20galerita?size=thumb" alt="Sulphur-crested Cockatoo" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Sulphur-crested Cockatoo</span>
+        <span class="sci">Cacatua galerita</span>
+        <span class="birdnet-id">BN01344</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">99%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/succoc" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/116834" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Sulphur-crested_cockatoo" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:52</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+2:50</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:11</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+3:09</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="corvus orru" data-birdnet-id="BN02640" data-common="torresian crow" data-count="19" data-conf="0.9930" data-has-audio="0" data-time="1797017942529">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb" alt="Torresian Crow" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Torresian Crow</span>
+        <span class="sci">Corvus orru</span>
+        <span class="birdnet-id">BN02640</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">99%</span>
+        <span class="count-pill">19 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/torcro2" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8028" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Torresian_crow" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:02</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">82%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:00</span>
+          <span class="score high">73%</span>
+          <span style="color:var(--text-muted)">+3:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:58</span>
+          <span class="score high">71%</span>
+          <span style="color:var(--text-muted)">+2:56</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:26</span>
+          <span class="score ">70%</span>
+          <span style="color:var(--text-muted)">+3:24</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:33</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+0:31</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:26</span>
+          <span class="score ">62%</span>
+          <span style="color:var(--text-muted)">+1:24</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:16</span>
+          <span class="score ">59%</span>
+          <span style="color:var(--text-muted)">+3:14</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:00</span>
+          <span class="score ">59%</span>
+          <span style="color:var(--text-muted)">+0:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:33</span>
+          <span class="score ">59%</span>
+          <span style="color:var(--text-muted)">+2:31</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:42</span>
+          <span class="score ">54%</span>
+          <span style="color:var(--text-muted)">+0:40</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:54</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+1:52</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:23</span>
+          <span class="score ">50%</span>
+          <span style="color:var(--text-muted)">+0:21</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:11</span>
+          <span class="score ">49%</span>
+          <span style="color:var(--text-muted)">+1:09</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:21</span>
+          <span class="score ">49%</span>
+          <span style="color:var(--text-muted)">+2:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:33</span>
+          <span class="score ">48%</span>
+          <span style="color:var(--text-muted)">+4:31</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:57</span>
+          <span class="score ">47%</span>
+          <span style="color:var(--text-muted)">+3:55</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:26</span>
+          <span class="score ">46%</span>
+          <span style="color:var(--text-muted)">+4:24</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:44</span>
+          <span class="score ">43%</span>
+          <span style="color:var(--text-muted)">+1:42</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="rhipidura leucophrys" data-birdnet-id="BN08866" data-common="willie wagtail" data-count="5" data-conf="0.9906" data-has-audio="0" data-time="1797017947519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb" alt="Willie Wagtail" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Willie Wagtail</span>
+        <span class="sci">Rhipidura leucophrys</span>
+        <span class="birdnet-id">BN08866</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">99%</span>
+        <span class="count-pill">5 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/wilwag1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8143" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Willie_wagtail" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:40</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:38</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:19</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:17</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:07</span>
+          <span class="score high">86%</span>
+          <span style="color:var(--text-muted)">+0:05</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:36</span>
+          <span class="score high">71%</span>
+          <span style="color:var(--text-muted)">+0:34</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:28</span>
+          <span class="score ">58%</span>
+          <span style="color:var(--text-muted)">+1:26</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="centropus phasianinus" data-birdnet-id="BN01749" data-common="pheasant coucal" data-count="4" data-conf="0.9900" data-has-audio="0" data-time="1797017967519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Centropus%20phasianinus?size=thumb" alt="Pheasant Coucal" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Pheasant Coucal</span>
+        <span class="sci">Centropus phasianinus</span>
+        <span class="birdnet-id">BN01749</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">99%</span>
+        <span class="count-pill">4 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/phecou2" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/1692" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Pheasant_coucal" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:00</span>
+          <span class="score high">99%</span>
+          <span style="color:var(--text-muted)">+0:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:24</span>
+          <span class="score high">95%</span>
+          <span style="color:var(--text-muted)">+1:22</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:27</span>
+          <span class="score high">93%</span>
+          <span style="color:var(--text-muted)">+0:25</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:48</span>
+          <span class="score high">92%</span>
+          <span style="color:var(--text-muted)">+1:46</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="dicaeum hirundinaceum" data-birdnet-id="BN03177" data-common="mistletoebird" data-count="6" data-conf="0.9816" data-has-audio="0" data-time="1797018010519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb" alt="Mistletoebird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Mistletoebird</span>
+        <span class="sci">Dicaeum hirundinaceum</span>
+        <span class="birdnet-id">BN03177</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">98%</span>
+        <span class="count-pill">6 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/mistle1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/13388" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Mistletoebird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:29</span>
+          <span class="score high">98%</span>
+          <span style="color:var(--text-muted)">+3:27</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:25</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+2:23</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:10</span>
+          <span class="score high">85%</span>
+          <span style="color:var(--text-muted)">+1:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:43</span>
+          <span class="score high">85%</span>
+          <span style="color:var(--text-muted)">+2:41</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:21</span>
+          <span class="score ">58%</span>
+          <span style="color:var(--text-muted)">+1:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:05</span>
+          <span class="score ">57%</span>
+          <span style="color:var(--text-muted)">+3:03</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="colluricincla harmonica" data-birdnet-id="BN02446" data-common="grey shrikethrush" data-count="6" data-conf="0.9737" data-has-audio="0" data-time="1797017976519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb" alt="Grey Shrikethrush" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Grey Shrikethrush</span>
+        <span class="sci">Colluricincla harmonica</span>
+        <span class="birdnet-id">BN02446</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">97%</span>
+        <span class="count-pill">6 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/grysht1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8514" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Grey_shrikethrush" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:28</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+4:26</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:36</span>
+          <span class="score high">89%</span>
+          <span style="color:var(--text-muted)">+0:34</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:19</span>
+          <span class="score high">84%</span>
+          <span style="color:var(--text-muted)">+4:17</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:32</span>
+          <span class="score high">83%</span>
+          <span style="color:var(--text-muted)">+3:30</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:01</span>
+          <span class="score ">67%</span>
+          <span style="color:var(--text-muted)">+3:59</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:47</span>
+          <span class="score ">57%</span>
+          <span style="color:var(--text-muted)">+3:45</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="dryobates nuttallii" data-birdnet-id="BN03316" data-common="nuttall&#39;s woodpecker" data-count="1" data-conf="0.9726" data-has-audio="0" data-time="1797018067519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Dryobates%20nuttallii?size=thumb" alt="Nuttall&#39;s Woodpecker" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Nuttall&#39;s Woodpecker</span>
+        <span class="sci">Dryobates nuttallii</span>
+        <span class="birdnet-id">BN03316</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">97%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/nutwoo" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/792987" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Nuttall&#39;s_woodpecker" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:07</span>
+          <span class="score high">97%</span>
+          <span style="color:var(--text-muted)">+2:05</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="megaceryle torquata" data-birdnet-id="BN05686" data-common="ringed kingfisher" data-count="1" data-conf="0.9598" data-has-audio="0" data-time="1797018061519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Megaceryle%20torquata?size=thumb" alt="Ringed Kingfisher" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Ringed Kingfisher</span>
+        <span class="sci">Megaceryle torquata</span>
+        <span class="birdnet-id">BN05686</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">96%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/rinkin1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/2552" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Ringed_kingfisher" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:01</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+1:59</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="cracticus nigrogularis" data-birdnet-id="BN02721" data-common="pied butcherbird" data-count="10" data-conf="0.9571" data-has-audio="0" data-time="1797018000519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb" alt="Pied Butcherbird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Pied Butcherbird</span>
+        <span class="sci">Cracticus nigrogularis</span>
+        <span class="birdnet-id">BN02721</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">96%</span>
+        <span class="count-pill">10 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/piebut1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8493" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Pied_butcherbird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:34</span>
+          <span class="score high">96%</span>
+          <span style="color:var(--text-muted)">+1:32</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:00</span>
+          <span class="score high">86%</span>
+          <span style="color:var(--text-muted)">+2:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:38</span>
+          <span class="score high">74%</span>
+          <span style="color:var(--text-muted)">+2:36</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:31</span>
+          <span class="score high">74%</span>
+          <span style="color:var(--text-muted)">+4:29</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:05</span>
+          <span class="score high">71%</span>
+          <span style="color:var(--text-muted)">+2:03</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:14</span>
+          <span class="score high">70%</span>
+          <span style="color:var(--text-muted)">+1:12</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:16</span>
+          <span class="score ">65%</span>
+          <span style="color:var(--text-muted)">+3:14</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:02</span>
+          <span class="score ">59%</span>
+          <span style="color:var(--text-muted)">+4:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:51</span>
+          <span class="score ">58%</span>
+          <span style="color:var(--text-muted)">+2:49</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:00</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+0:58</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="oriolus sagittatus" data-birdnet-id="BN06851" data-common="olive-backed oriole" data-count="2" data-conf="0.9336" data-has-audio="0" data-time="1797017973519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Oriolus%20sagittatus?size=thumb" alt="Olive-backed Oriole" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Olive-backed Oriole</span>
+        <span class="sci">Oriolus sagittatus</span>
+        <span class="birdnet-id">BN06851</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">93%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/olbori1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/7879" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Olive-backed_oriole" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:33</span>
+          <span class="score high">93%</span>
+          <span style="color:var(--text-muted)">+0:31</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:51</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+0:49</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="dicrurus bracteatus" data-birdnet-id="BN03211" data-common="spangled drongo" data-count="2" data-conf="0.9058" data-has-audio="0" data-time="1797017950519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Dicrurus%20bracteatus?size=thumb" alt="Spangled Drongo" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Spangled Drongo</span>
+        <span class="sci">Dicrurus bracteatus</span>
+        <span class="birdnet-id">BN03211</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">91%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/spadro1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8271" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Spangled_drongo" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:38</span>
+          <span class="score high">91%</span>
+          <span style="color:var(--text-muted)">+0:36</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:10</span>
+          <span class="score ">58%</span>
+          <span style="color:var(--text-muted)">+0:08</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="cacatua sanguinea" data-birdnet-id="BN01351" data-common="little corella" data-count="3" data-conf="0.9044" data-has-audio="0" data-time="1797018121519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20sanguinea?size=thumb" alt="Little Corella" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Little Corella</span>
+        <span class="sci">Cacatua sanguinea</span>
+        <span class="birdnet-id">BN01351</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">90%</span>
+        <span class="count-pill">3 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/litcor2" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/116838" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Little_corella" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:39</span>
+          <span class="score high">90%</span>
+          <span style="color:var(--text-muted)">+3:37</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:00</span>
+          <span class="score ">68%</span>
+          <span style="color:var(--text-muted)">+3:58</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:01</span>
+          <span class="score ">52%</span>
+          <span style="color:var(--text-muted)">+2:59</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="philemon corniculatus" data-birdnet-id="BN07462" data-common="noisy friarbird" data-count="3" data-conf="0.8759" data-has-audio="0" data-time="1797017950519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Philemon%20corniculatus?size=thumb" alt="Noisy Friarbird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Noisy Friarbird</span>
+        <span class="sci">Philemon corniculatus</span>
+        <span class="birdnet-id">BN07462</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">88%</span>
+        <span class="count-pill">3 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/noifri1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/12329" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Noisy_friarbird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:10</span>
+          <span class="score high">88%</span>
+          <span style="color:var(--text-muted)">+0:08</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:51</span>
+          <span class="score high">75%</span>
+          <span style="color:var(--text-muted)">+0:49</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:22</span>
+          <span class="score ">60%</span>
+          <span style="color:var(--text-muted)">+3:20</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="dacelo novaeguineae" data-birdnet-id="BN03046" data-common="laughing kookaburra" data-count="1" data-conf="0.8741" data-has-audio="0" data-time="1797018028519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Dacelo%20novaeguineae?size=thumb" alt="Laughing Kookaburra" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Laughing Kookaburra</span>
+        <span class="sci">Dacelo novaeguineae</span>
+        <span class="birdnet-id">BN03046</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">87%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/laukoo1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/2413" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Laughing_kookaburra" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:28</span>
+          <span class="score high">87%</span>
+          <span style="color:var(--text-muted)">+1:26</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="acridotheres tristis" data-birdnet-id="BN00045" data-common="common myna" data-count="2" data-conf="0.8668" data-has-audio="0" data-time="1797017979519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Acridotheres%20tristis?size=thumb" alt="Common Myna" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Common Myna</span>
+        <span class="sci">Acridotheres tristis</span>
+        <span class="birdnet-id">BN00045</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">87%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/commyn" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/204454" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Common_myna" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:39</span>
+          <span class="score high">87%</span>
+          <span style="color:var(--text-muted)">+0:37</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:04</span>
+          <span class="score ">70%</span>
+          <span style="color:var(--text-muted)">+1:02</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="lichmera indistincta" data-birdnet-id="BN05329" data-common="brown honeyeater" data-count="8" data-conf="0.8413" data-has-audio="0" data-time="1797017945519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb" alt="Brown Honeyeater" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Brown Honeyeater</span>
+        <span class="sci">Lichmera indistincta</span>
+        <span class="birdnet-id">BN05329</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">84%</span>
+        <span class="count-pill">8 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/brohon1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/12526" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Brown_honeyeater" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:05</span>
+          <span class="score high">84%</span>
+          <span style="color:var(--text-muted)">+0:03</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:06</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+2:04</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:38</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+0:36</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:43</span>
+          <span class="score ">65%</span>
+          <span style="color:var(--text-muted)">+2:41</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:29</span>
+          <span class="score ">62%</span>
+          <span style="color:var(--text-muted)">+3:27</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:40</span>
+          <span class="score ">55%</span>
+          <span style="color:var(--text-muted)">+0:38</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="strepera graculina" data-birdnet-id="BN09617" data-common="pied currawong" data-count="2" data-conf="0.8101" data-has-audio="0" data-time="1797018057519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Strepera%20graculina?size=thumb" alt="Pied Currawong" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Pied Currawong</span>
+        <span class="sci">Strepera graculina</span>
+        <span class="birdnet-id">BN09617</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">81%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/piecur1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8423" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Pied_currawong" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:17</span>
+          <span class="score high">81%</span>
+          <span style="color:var(--text-muted)">+3:15</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:57</span>
+          <span class="score ">53%</span>
+          <span style="color:var(--text-muted)">+1:55</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="scythrops novaehollandiae" data-birdnet-id="BN09196" data-common="channel-billed cuckoo" data-count="2" data-conf="0.8073" data-has-audio="0" data-time="1797018056519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Scythrops%20novaehollandiae?size=thumb" alt="Channel-billed Cuckoo" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Channel-billed Cuckoo</span>
+        <span class="sci">Scythrops novaehollandiae</span>
+        <span class="birdnet-id">BN09196</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">81%</span>
+        <span class="count-pill">2 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/chbcuc2" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/1940" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Channel-billed_cuckoo" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:56</span>
+          <span class="score high">81%</span>
+          <span style="color:var(--text-muted)">+1:54</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:19</span>
+          <span class="score high">72%</span>
+          <span style="color:var(--text-muted)">+2:17</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="cygnus atratus" data-birdnet-id="BN02978" data-common="black swan" data-count="1" data-conf="0.7789" data-has-audio="0" data-time="1797018052519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Cygnus%20atratus?size=thumb" alt="Black Swan" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Black Swan</span>
+        <span class="sci">Cygnus atratus</span>
+        <span class="birdnet-id">BN02978</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">78%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/blkswa" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/6914" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Black_swan" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:52</span>
+          <span class="score high">78%</span>
+          <span style="color:var(--text-muted)">+1:50</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="myzomela sanguinolenta" data-birdnet-id="BN06433" data-common="scarlet myzomela" data-count="1" data-conf="0.7590" data-has-audio="0" data-time="1797018195519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Myzomela%20sanguinolenta?size=thumb" alt="Scarlet Myzomela" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Scarlet Myzomela</span>
+        <span class="sci">Myzomela sanguinolenta</span>
+        <span class="birdnet-id">BN06433</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">76%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/scamyz1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/12443" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Scarlet_myzomela" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:15</span>
+          <span class="score high">76%</span>
+          <span style="color:var(--text-muted)">+4:13</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="eudynamys orientalis" data-birdnet-id="BN03670" data-common="pacific koel" data-count="8" data-conf="0.7474" data-has-audio="0" data-time="1797017999519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb" alt="Pacific Koel" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Pacific Koel</span>
+        <span class="sci">Eudynamys orientalis</span>
+        <span class="birdnet-id">BN03670</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">75%</span>
+        <span class="count-pill">8 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/asikoe3" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/100695" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Pacific_koel" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:39</span>
+          <span class="score high">75%</span>
+          <span style="color:var(--text-muted)">+4:37</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:59</span>
+          <span class="score high">73%</span>
+          <span style="color:var(--text-muted)">+0:57</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:07</span>
+          <span class="score high">71%</span>
+          <span style="color:var(--text-muted)">+4:05</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:04</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+2:02</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:14</span>
+          <span class="score ">65%</span>
+          <span style="color:var(--text-muted)">+1:12</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:21</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+3:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:21</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+3:19</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:40:44</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+1:42</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="rhipidura albiscapa" data-birdnet-id="BN08841" data-common="grey fantail" data-count="3" data-conf="0.7448" data-has-audio="0" data-time="1797017968519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20albiscapa?size=thumb" alt="Grey Fantail" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Grey Fantail</span>
+        <span class="sci">Rhipidura albiscapa</span>
+        <span class="birdnet-id">BN08841</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">74%</span>
+        <span class="count-pill">3 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/gryfan1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/144737" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Grey_fantail" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:36</span>
+          <span class="score high">74%</span>
+          <span style="color:var(--text-muted)">+0:34</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:28</span>
+          <span class="score ">66%</span>
+          <span style="color:var(--text-muted)">+0:26</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:19</span>
+          <span class="score ">60%</span>
+          <span style="color:var(--text-muted)">+3:17</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="sphecotheres vieilloti" data-birdnet-id="BN09406" data-common="australasian figbird" data-count="1" data-conf="0.7367" data-has-audio="0" data-time="1797017958519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Sphecotheres%20vieilloti?size=thumb" alt="Australasian Figbird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Australasian Figbird</span>
+        <span class="sci">Sphecotheres vieilloti</span>
+        <span class="birdnet-id">BN09406</span>
+      </div>
+      <div class="det-stats">
+        <span class="score high">74%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/ausfig1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/73407" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Australasian_figbird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:18</span>
+          <span class="score high">74%</span>
+          <span style="color:var(--text-muted)">+0:16</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="geopelia placida" data-birdnet-id="BN04134" data-common="peaceful dove" data-count="7" data-conf="0.6915" data-has-audio="0" data-time="1797017982519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb" alt="Peaceful Dove" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Peaceful Dove</span>
+        <span class="sci">Geopelia placida</span>
+        <span class="birdnet-id">BN04134</span>
+      </div>
+      <div class="det-stats">
+        <span class="score ">69%</span>
+        <span class="count-pill">7 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/peadov1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/3603" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Peaceful_dove" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:41</span>
+          <span class="score ">69%</span>
+          <span style="color:var(--text-muted)">+2:39</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:02</span>
+          <span class="score ">63%</span>
+          <span style="color:var(--text-muted)">+4:00</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:52</span>
+          <span class="score ">61%</span>
+          <span style="color:var(--text-muted)">+2:50</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:35</span>
+          <span class="score ">57%</span>
+          <span style="color:var(--text-muted)">+2:33</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:29</span>
+          <span class="score ">54%</span>
+          <span style="color:var(--text-muted)">+3:27</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:42</span>
+          <span class="score ">52%</span>
+          <span style="color:var(--text-muted)">+0:40</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:35</span>
+          <span class="score ">51%</span>
+          <span style="color:var(--text-muted)">+3:33</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="hirundo neoxena" data-birdnet-id="BN04670" data-common="welcome swallow" data-count="1" data-conf="0.6076" data-has-audio="0" data-time="1797018196519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Hirundo%20neoxena?size=thumb" alt="Welcome Swallow" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Welcome Swallow</span>
+        <span class="sci">Hirundo neoxena</span>
+        <span class="birdnet-id">BN04670</span>
+      </div>
+      <div class="det-stats">
+        <span class="score ">61%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/welswa1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/11882" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Welcome_swallow" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:16</span>
+          <span class="score ">61%</span>
+          <span style="color:var(--text-muted)">+4:14</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="spilopelia chinensis" data-birdnet-id="BN09421" data-common="spotted dove" data-count="1" data-conf="0.6062" data-has-audio="0" data-time="1797017983519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Spilopelia%20chinensis?size=thumb" alt="Spotted Dove" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Spotted Dove</span>
+        <span class="sci">Spilopelia chinensis</span>
+        <span class="birdnet-id">BN09421</span>
+      </div>
+      <div class="det-stats">
+        <span class="score ">61%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/spodov" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/1455918" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Spotted_dove" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:43</span>
+          <span class="score ">61%</span>
+          <span style="color:var(--text-muted)">+0:41</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="colluricincla megarhyncha" data-birdnet-id="BN02447" data-common="little shrikethrush" data-count="1" data-conf="0.5801" data-has-audio="0" data-time="1797017979519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20megarhyncha?size=thumb" alt="Little Shrikethrush" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Little Shrikethrush</span>
+        <span class="sci">Colluricincla megarhyncha</span>
+        <span class="birdnet-id">BN02447</span>
+      </div>
+      <div class="det-stats">
+        <span class="score ">58%</span>
+        <span class="count-pill">1 detection</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/litshr31" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/8512" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Little_shrikethrush" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:39:39</span>
+          <span class="score ">58%</span>
+          <span style="color:var(--text-muted)">+0:37</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="detection collapsed" data-sci="psophodes olivaceus" data-birdnet-id="BN08375" data-common="eastern whipbird" data-count="4" data-conf="0.5746" data-has-audio="0" data-time="1797018083519">
+  <div class="det-header" onclick="toggleDet(this.closest('.detection'))">
+    <div class="det-thumb">
+      <img src="https://birdnet.cornell.edu/taxonomy/api/image/Psophodes%20olivaceus?size=thumb" alt="Eastern Whipbird" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>No image</div>'">
+    </div>
+    <div class="det-info">
+      <div class="det-title">
+        <span class="common">Eastern Whipbird</span>
+        <span class="sci">Psophodes olivaceus</span>
+        <span class="birdnet-id">BN08375</span>
+      </div>
+      <div class="det-stats">
+        <span class="score ">57%</span>
+        <span class="count-pill">4 detections</span>
+      </div>
+      <div class="links" onclick="event.stopPropagation()">
+        <a href="https://ebird.org/species/easwhi1" target="_blank" rel="noopener">eBird</a>
+        <a href="https://www.inaturalist.org/taxa/117077" target="_blank" rel="noopener">iNaturalist</a>
+        <a href="https://en.wikipedia.org/wiki/Eastern_whipbird" target="_blank" rel="noopener">Wikipedia</a>
+      </div>
+    </div>
+    <span class="det-chevron" aria-hidden="true">&#9662;</span>
+  </div>
+  <div class="det-body">
+    <div class="occurrences">
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:01</span>
+          <span class="score ">57%</span>
+          <span style="color:var(--text-muted)">+2:59</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:41:23</span>
+          <span class="score ">56%</span>
+          <span style="color:var(--text-muted)">+2:21</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:42:32</span>
+          <span class="score ">56%</span>
+          <span style="color:var(--text-muted)">+3:30</span>
+        </div>
+      </div>
+      <div class="occurrence">
+        <div class="occ-main">
+          <span class="occ-time">05:43:13</span>
+          <span class="score ">52%</span>
+          <span style="color:var(--text-muted)">+4:11</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="card">
+  <h2>Recording settings</h2>
+  <div class="meta-grid"><div class="meta-item"><span class="label">Window</span><span class="value">3 s</span></div>
+    <div class="meta-item"><span class="label">Min confidence</span><span class="value">35%</span></div>
+    <div class="meta-item"><span class="label">Inference rate</span><span class="value">1.0x</span></div>
+    <div class="meta-item"><span class="label">Sensitivity</span><span class="value">1.50</span></div></div>
+</section>
+
+<section class="card">
+  <h2>Session details</h2>
+  <div class="meta-grid"><div class="meta-item"><span class="label">Session ID</span><span class="value">2026-12-12T05-39-02.528978</span></div>
+    <div class="meta-item"><span class="label">Session UUID</span><span class="value">470e9e66-e9c0-47a1-b2a3-97f848ac3e7b</span></div>
+    <div class="meta-item"><span class="label">End time</span><span class="value">05:43:46</span></div>
+    <div class="meta-item"><span class="label">Recorded</span><span class="value">4m 44s</span></div>
+    <div class="meta-item"><span class="label">Session #</span><span class="value">27</span></div></div>
+</section>
+
+<footer>
+  <div class="footer-context"><h2>Analysis context</h2><div class="footer-context-grid"><div class="footer-context-item"><span class="label">App</span><span class="value">v1.4.0 build 229</span></div><div class="footer-context-item"><span class="label">Audio model</span><span class="value">BirdNET+ V3.0 Global 10K FP16 BNL | v3.0 | 10223 species | 32000 Hz</span></div><div class="footer-context-item"><span class="label">Geo model</span><span class="value">BirdNET+ Geomodel V4.0 Global 10K INT8 BNL | v4.0 | 10223 species</span></div><div class="footer-context-item"><span class="label">Taxonomy</span><span class="value">BirdNET+ Taxonomy v0.5-Nov2026</span></div><div class="footer-context-item"><span class="label">Analysis settings</span><span class="value">3s window | 35% min confidence | 1 Hz | sensitivity 1.5</span></div></div></div>
+  Generated by <a href="https://birdnet.cornell.edu" target="_blank" rel="noopener">BirdNET Live</a> &middot;
+  Species data &amp; images &copy; <a href="https://birdnet.cornell.edu" target="_blank" rel="noopener">Cornell Lab of Ornithology</a>
+</footer>
+
+</div>
+
+<script>window.SESSION_DATA = {"detections":[{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9885554209853452,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9694617581998073,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9854573881431821,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.9929567214210874,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9796032652867709,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9645543687836035,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.9188321113617551,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.8412669911760549,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Willie Wagtail","sci":"Rhipidura leucophrys","birdnetId":"BN08866","conf":0.8609932075906678,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb"},{"common":"Spangled Drongo","sci":"Dicrurus bracteatus","birdnetId":"BN03211","conf":0.5791737470757267,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicrurus%20bracteatus?size=thumb"},{"common":"Noisy Friarbird","sci":"Philemon corniculatus","birdnetId":"BN07462","conf":0.8758716747038877,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Philemon%20corniculatus?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9981375591254416,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.996321242766615,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.945700802003483,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Australasian Figbird","sci":"Sphecotheres vieilloti","birdnetId":"BN09406","conf":0.7366986986902356,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Sphecotheres%20vieilloti?size=thumb"},{"common":"Willie Wagtail","sci":"Rhipidura leucophrys","birdnetId":"BN08866","conf":0.9868289148880033,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.49514036941471823,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pheasant Coucal","sci":"Centropus phasianinus","birdnetId":"BN01749","conf":0.9313476487172385,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Centropus%20phasianinus?size=thumb"},{"common":"Grey Fantail","sci":"Rhipidura albiscapa","birdnetId":"BN08841","conf":0.6636008781129289,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20albiscapa?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.44979260491778517,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Olive-backed Oriole","sci":"Oriolus sagittatus","birdnetId":"BN06851","conf":0.9335693573400227,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Oriolus%20sagittatus?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9922958030276477,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.6604976051125024,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Grey Fantail","sci":"Rhipidura albiscapa","birdnetId":"BN08841","conf":0.7448092244820798,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20albiscapa?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.88808311870337,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.7198785191211259,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Willie Wagtail","sci":"Rhipidura leucophrys","birdnetId":"BN08866","conf":0.709574653996107,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.4535513590121554,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Spangled Drongo","sci":"Dicrurus bracteatus","birdnetId":"BN03211","conf":0.9058119342049451,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicrurus%20bracteatus?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.6600399488619225,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Common Myna","sci":"Acridotheres tristis","birdnetId":"BN00045","conf":0.8667553699637505,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Acridotheres%20tristis?size=thumb"},{"common":"Little Shrikethrush","sci":"Colluricincla megarhyncha","birdnetId":"BN02447","conf":0.5800652496647158,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20megarhyncha?size=thumb"},{"common":"Willie Wagtail","sci":"Rhipidura leucophrys","birdnetId":"BN08866","conf":0.9906148430886071,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9982465381646087,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.5458089454794592,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.536765901287498,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.5189956299056032,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9461138400560876,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.7593502716121622,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.6955820929696707,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Spotted Dove","sci":"Spilopelia chinensis","birdnetId":"BN09421","conf":0.6061930642008396,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Spilopelia%20chinensis?size=thumb"},{"common":"Noisy Friarbird","sci":"Philemon corniculatus","birdnetId":"BN07462","conf":0.7510100141057894,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Philemon%20corniculatus?size=thumb"},{"common":"Olive-backed Oriole","sci":"Oriolus sagittatus","birdnetId":"BN06851","conf":0.6613351685452198,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Oriolus%20sagittatus?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.5208604591913465,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9892136159636973,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.729676784823084,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Pheasant Coucal","sci":"Centropus phasianinus","birdnetId":"BN01749","conf":0.989997247910792,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Centropus%20phasianinus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.5934021832438126,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.5085157700770117,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Common Myna","sci":"Acridotheres tristis","birdnetId":"BN00045","conf":0.6957125853210311,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Acridotheres%20tristis?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9966948625566647,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9666962246004175,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.8520641143118798,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9010110033501098,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.6406626960815742,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.4883528741947809,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.6470569782458386,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.7045019701945157,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.5811265548545909,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Pheasant Coucal","sci":"Centropus phasianinus","birdnetId":"BN01749","conf":0.9450662689931001,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Centropus%20phasianinus?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9646374349148619,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.6159752437174479,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Laughing Kookaburra","sci":"Dacelo novaeguineae","birdnetId":"BN03046","conf":0.8740526397816163,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dacelo%20novaeguineae?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.994459799907331,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Willie Wagtail","sci":"Rhipidura leucophrys","birdnetId":"BN08866","conf":0.5795558379048162,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20leucophrys?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.9571259169975039,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.6587580889404623,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9959247444539121,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.5082146968614998,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.7191825536523262,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.4973202438962282,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.43355178952586104,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pheasant Coucal","sci":"Centropus phasianinus","birdnetId":"BN01749","conf":0.9186773511886235,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Centropus%20phasianinus?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.4973202438962282,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Black Swan","sci":"Cygnus atratus","birdnetId":"BN02978","conf":0.7789242719870959,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cygnus%20atratus?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9918038188112492,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.822945177640119,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Channel-billed Cuckoo","sci":"Scythrops novaehollandiae","birdnetId":"BN09196","conf":0.8073268235624377,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Scythrops%20novaehollandiae?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.5106103784759455,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pied Currawong","sci":"Strepera graculina","birdnetId":"BN09617","conf":0.5330477802726463,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Strepera%20graculina?size=thumb"},{"common":"Ringed Kingfisher","sci":"Megaceryle torquata","birdnetId":"BN05686","conf":0.9597979251725124,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Megaceryle%20torquata?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9859599817918676,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9936877339148424,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9654465809396504,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.8156088235537181,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.7643766225845502,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.6605406555583607,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9107507237364221,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.724388413559644,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.7059236743409689,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.6538185095207417,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.724388413559644,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Nuttall's Woodpecker","sci":"Dryobates nuttallii","birdnetId":"BN03316","conf":0.9726077313720813,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dryobates%20nuttallii?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.724388413559644,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.8393540637614152,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.8142635153302356,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Channel-billed Cuckoo","sci":"Scythrops novaehollandiae","birdnetId":"BN09196","conf":0.7163643173608216,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Scythrops%20novaehollandiae?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9885653739276784,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9608328245919642,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Eastern Whipbird","sci":"Psophodes olivaceus","birdnetId":"BN08375","conf":0.5625111638874875,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Psophodes%20olivaceus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.4868046962345327,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.9681355301721014,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.500608549334731,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9970057462736671,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.9952367004310951,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9204841824367973,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9973877898485549,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.5895113117626443,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.7442101968205759,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.5661313154162361,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.8474027161638829,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9983540597718312,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.6914990508275082,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.6519605982309319,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.7361538294728014,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9180830233111412,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.8894310288730186,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Sulphur-crested Cockatoo","sci":"Cacatua galerita","birdnetId":"BN01344","conf":0.9931312813376508,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20galerita?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.6088767718111618,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.5829471842688225,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.8571817204537874,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.7075497007623289,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9960431597879249,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Little Corella","sci":"Cacatua sanguinea","birdnetId":"BN01351","conf":0.5173554924966733,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20sanguinea?size=thumb"},{"common":"Eastern Whipbird","sci":"Psophodes olivaceus","birdnetId":"BN08375","conf":0.5746406387684347,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Psophodes%20olivaceus?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9627604985806549,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.5737328767193685,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9984250816036099,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9882740672079174,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Sulphur-crested Cockatoo","sci":"Cacatua galerita","birdnetId":"BN01344","conf":0.987118642173644,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20galerita?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.900425587088488,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.6520872493882843,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.594361163804948,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pied Currawong","sci":"Strepera graculina","birdnetId":"BN09617","conf":0.8101112453714794,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Strepera%20graculina?size=thumb"},{"common":"Grey Fantail","sci":"Rhipidura albiscapa","birdnetId":"BN08841","conf":0.6014795515358315,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Rhipidura%20albiscapa?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.5127153729056089,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Noisy Friarbird","sci":"Philemon corniculatus","birdnetId":"BN07462","conf":0.6011629549890777,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Philemon%20corniculatus?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.5127153729056089,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.9978695024303741,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Mistletoebird","sci":"Dicaeum hirundinaceum","birdnetId":"BN03177","conf":0.9815640719536324,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Dicaeum%20hirundinaceum?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.699814049059968,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.5357593716881147,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Brown Honeyeater","sci":"Lichmera indistincta","birdnetId":"BN05329","conf":0.6189004643341035,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Lichmera%20indistincta?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9823255573848458,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.8255521509929473,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Noisy Miner","sci":"Manorina melanocephala","birdnetId":"BN05647","conf":0.9981922034083738,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Manorina%20melanocephala?size=thumb"},{"common":"Eastern Whipbird","sci":"Psophodes olivaceus","birdnetId":"BN08375","conf":0.555882682243928,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Psophodes%20olivaceus?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.5098569356481184,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Little Corella","sci":"Cacatua sanguinea","birdnetId":"BN01351","conf":0.9043862121025009,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20sanguinea?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9896537559412354,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.7623483278999389,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.808452366833356,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.567709106726746,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.554502787220598,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.46789453491399247,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Little Corella","sci":"Cacatua sanguinea","birdnetId":"BN01351","conf":0.6845321988701131,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cacatua%20sanguinea?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.6679930362680148,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.591387988416529,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.6605943298902406,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.6661227975980382,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Peaceful Dove","sci":"Geopelia placida","birdnetId":"BN04134","conf":0.6250363852609955,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20placida?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.7286933708568891,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.7083321210425998,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"},{"common":"Bar-shouldered Dove","sci":"Geopelia humeralis","birdnetId":"BN04132","conf":0.9949843741627324,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Geopelia%20humeralis?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.9819283006648243,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Scarlet Myzomela","sci":"Myzomela sanguinolenta","birdnetId":"BN06433","conf":0.7590474035934252,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Myzomela%20sanguinolenta?size=thumb"},{"common":"Eastern Whipbird","sci":"Psophodes olivaceus","birdnetId":"BN08375","conf":0.5197432857647893,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Psophodes%20olivaceus?size=thumb"},{"common":"Rainbow Lorikeet","sci":"Trichoglossus moluccanus","birdnetId":"BN10302","conf":0.9701327948230009,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Trichoglossus%20moluccanus?size=thumb"},{"common":"Welcome Swallow","sci":"Hirundo neoxena","birdnetId":"BN04670","conf":0.607588339367594,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Hirundo%20neoxena?size=thumb"},{"common":"Australian Magpie","sci":"Gymnorhina tibicen","birdnetId":"BN04391","conf":0.9801039883789149,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Gymnorhina%20tibicen?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.6683176849914955,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.8407368153658472,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.5669797734617948,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Grey Shrikethrush","sci":"Colluricincla harmonica","birdnetId":"BN02446","conf":0.9736627583358975,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Colluricincla%20harmonica?size=thumb"},{"common":"Lewin's Honeyeater","sci":"Meliphaga lewinii","birdnetId":"BN05854","conf":0.6649303077784043,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Meliphaga%20lewinii?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.45539749474312724,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Grey Butcherbird","sci":"Cracticus torquatus","birdnetId":"BN02722","conf":0.9870351339173592,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20torquatus?size=thumb"},{"common":"Pied Butcherbird","sci":"Cracticus nigrogularis","birdnetId":"BN02721","conf":0.7390536621737648,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Cracticus%20nigrogularis?size=thumb"},{"common":"Torresian Crow","sci":"Corvus orru","birdnetId":"BN02640","conf":0.47611378077603983,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Corvus%20orru?size=thumb"},{"common":"Pacific Koel","sci":"Eudynamys orientalis","birdnetId":"BN03670","conf":0.7474319214055744,"lat":null,"lon":null,"alt":null,"altRef":null,"altAccuracy":null,"fixTime":null,"clip":null,"img":"https://birdnet.cornell.edu/taxonomy/api/image/Eudynamys%20orientalis?size=thumb"}],"track":[],"trackAltitude":[],"sessionAltitude":1.93530299091708,"sessionAltitudeReference":"unknown","sessionAltitudeAccuracy":2.2519025802612305,"sessionLocationFixTime":"2026-12-11T19:39:02.146Z","center":[-27.2720021,152.971258],"timeline":{"bins":[13,7,21,8,9,7,8,8,14,11,9,10,9,12,7,9,9,7,2],"binSeconds":15,"durationSeconds":284,"total":180}};</script>
+
+<script defer>
+/* -- Timeline bar chart ------------------------------------------ */
+function initTimeline() {
+  var el = document.getElementById('timeline-canvas');
+  if (!el) return;
+  var timeline = (window.SESSION_DATA || {}).timeline;
+  var bins = timeline && timeline.bins;
+  if (!bins || !bins.length) {
+    var sec = document.getElementById('timeline-section');
+    if (sec) sec.style.display = 'none';
+    return;
+  }
+  var maxN = bins.reduce(function(m, n) { return n > m ? n : m; }, 0);
+  if (!maxN) {
+    var sec2 = document.getElementById('timeline-section');
+    if (sec2) sec2.style.display = 'none';
+    return;
+  }
+  var binSeconds = Math.max(1, timeline.binSeconds || 1);
+  var durationSeconds = Math.max(binSeconds * bins.length, timeline.durationSeconds || 0);
+  var summary = document.getElementById('timeline-summary');
+  if (summary) {
+    summary.textContent =
+      (timeline.total || 0) + ' detections across ' + fmtDuration(durationSeconds) +
+      ' (' + fmtDuration(binSeconds) + ' bins, peak ' + maxN + ')';
+  }
+  var dpr = window.devicePixelRatio || 1;
+  var W = el.parentElement.clientWidth || 600;
+  var H = 86;
+  el.width = Math.round(W * dpr);
+  el.height = Math.round(H * dpr);
+  el.style.height = H + 'px';
+  var g = el.getContext('2d');
+  g.scale(dpr, dpr);
+  var nb = bins.length;
+  var bw = W / nb;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(128,128,128,0.25)';
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(0, H - 24.5);
+  g.lineTo(W, H - 24.5);
+  g.stroke();
+  bins.forEach(function(n, i) {
+    if (!n) return;
+    var frac = n / maxN;
+    var bh = Math.max(2, Math.round(frac * (H - 32)));
+    var x = i * bw + 0.5;
+    var bwInner = Math.max(1, bw - 1);
+    var gr = g.createLinearGradient(0, H - 24 - bh, 0, H - 24);
+    gr.addColorStop(0, 'rgba(' + (79 + Math.round(176 * frac)) + ',' +
+      (155 + Math.round(46 * frac)) + ',' + (255 - Math.round(200 * frac)) + ',0.9)');
+    gr.addColorStop(1, 'rgba(79,155,255,0.3)');
+    g.fillStyle = gr;
+    g.fillRect(x, H - 24 - bh, bwInner, bh);
+    if (bw > 18) {
+      g.fillStyle = 'rgba(128,128,128,0.85)';
+      g.font = '10px system-ui, sans-serif';
+      g.textAlign = 'center';
+      g.fillText(String(n), x + bwInner / 2, Math.max(10, H - 27 - bh));
+    }
+  });
+  g.fillStyle = 'rgba(128,128,128,0.7)';
+  g.font = '10px system-ui, sans-serif';
+  function lbl(seconds, x, align) {
+    var txt = fmtDuration(seconds);
+    g.textAlign = align;
+    g.fillText(txt, x, H - 6);
+  }
+  lbl(0, 0, 'left');
+  if (nb > 4) lbl(Math.floor(durationSeconds / 2), W / 2, 'center');
+  lbl(durationSeconds, W, 'right');
+}
+
+/* -- Map (Leaflet) ----------------------------------------------- */
+function showMapNotice(html) {
+  var n = document.getElementById('map-notice');
+  if (!n || n.classList.contains('show')) return;
+  n.innerHTML = html;
+  n.classList.add('show');
+}
+
+function initMap() {
+  /* Leaflet is loaded from a CDN. Offline, or behind a network that blocks
+     unpkg, it simply never defines L — degrade to a message plus the static
+     OpenStreetMap link that sits next to the heading. */
+  if (typeof L === 'undefined') {
+    var el = document.getElementById('map');
+    if (el) el.outerHTML = '<div class="map-fallback">The interactive map could not be loaded (no internet connection, or the map library was blocked).</div>';
+    showMapNotice('<b>Map unavailable.</b> Use the &ldquo;View on OpenStreetMap&rdquo; link above to see this location in your browser.');
+    return;
+  }
+  var data = window.SESSION_DATA;
+  var map = L.map('map', { zoomControl: true });
+  var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    /* Opened from file:// there is no meaningful referrer to send, and
+       browsers disagree on what they invent instead — Firefox has been seen
+       taking 403s from the tile server where Chromium is served normally.
+       Declaring no-referrer makes the request identical everywhere, so the
+       report behaves the same in every browser. */
+    referrerPolicy: 'no-referrer',
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  /* Tiles are fetched per-viewport, so a block shows up as repeated tileerror
+     events rather than one failure. A couple of errors is normal at the edge
+     of the world or on a flaky connection; a run of them means the tile
+     service is genuinely unreachable and the user needs a way out. */
+  var tileErrors = 0;
+  tiles.on('tileerror', function() {
+    tileErrors++;
+    if (tileErrors < 4) return;
+    showMapNotice(
+      '<b>Map tiles could not be loaded.</b> The pins and track below are still ' +
+      'positioned correctly, but the background imagery was blocked. This ' +
+      'usually happens when the report is opened directly from a file — try a ' +
+      'different browser, or use the &ldquo;View on OpenStreetMap&rdquo; link above.');
+  });
+  tiles.on('load', function() { tileErrors = 0; });
+
+  var bounds = L.latLngBounds([]);
+  if (data.track && data.track.length) {
+    var poly = L.polyline(data.track.map(function(p) { return [p[0], p[1]]; }),
+      { color: '#0d6efd', weight: 4, opacity: 0.8 }).addTo(map);
+    bounds.extend(poly.getBounds());
+  }
+  if (data.detections) {
+    data.detections.forEach(function(d) {
+      if (d.lat == null || d.lon == null) return;
+      var icon = L.divIcon({
+        className: '',
+        html: d.img
+          ? '<div class="species-pin" style="background-image:url(\'' + d.img + '\')"></div>'
+          : '<div class="species-pin fallback"></div>',
+        iconSize: [36, 36], iconAnchor: [18, 18], popupAnchor: [0, -20]
+      });
+      var m = L.marker([d.lat, d.lon], { icon: icon }).addTo(map);
+      var popup = '<div class="popup-card">'
+        + (d.img ? '<img src="' + d.img + '" alt="">' : '')
+        + '<div class="pop-body"><b>' + escHtml(d.common) + '</b>'
+        + '<i>' + escHtml(d.sci) + '</i>'
+        + '<span>' + Math.round(d.conf * 100) + '%</span></div></div>';
+      m.bindPopup(popup);
+      bounds.extend(m.getLatLng());
+    });
+  }
+  if (bounds.isValid()) {
+    map.fitBounds(bounds, { padding: [24, 24] });
+  } else if (data.center) {
+    map.setView([data.center[0], data.center[1]], 13);
+  } else {
+    map.setView([0, 0], 2);
+  }
+}
+
+/* -- Detection toggle -------------------------------------------- */
+function toggleDet(card) {
+  card.classList.toggle('collapsed');
+}
+
+/* -- Search / sort / expand -------------------------------------- */
+function initDetections() {
+  var search = document.getElementById('species-search');
+  if (search) search.addEventListener('input', filterDetections);
+
+  document.querySelectorAll('.sort-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.sort-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      sortDetections(btn.dataset.sort);
+    });
+  });
+
+  var ea = document.getElementById('expand-all');
+  if (ea) ea.addEventListener('click', function() {
+    document.querySelectorAll('#detection-list .detection').forEach(function(d) {
+      d.classList.remove('collapsed');
+    });
+  });
+  var ca = document.getElementById('collapse-all');
+  if (ca) ca.addEventListener('click', function() {
+    document.querySelectorAll('#detection-list .detection').forEach(function(d) {
+      d.classList.add('collapsed');
+    });
+  });
+
+  sortDetections('conf');
+  filterDetections();
+}
+
+function filterDetections() {
+  var input = document.getElementById('species-search');
+  var q = (input ? input.value : '').toLowerCase().trim();
+  var list = document.getElementById('detection-list');
+  if (!list) return;
+  var cards = list.querySelectorAll('.detection');
+  var visible = 0;
+  cards.forEach(function(c) {
+    var show = !q
+      || (c.dataset.common || '').indexOf(q) >= 0
+      || (c.dataset.sci || '').indexOf(q) >= 0;
+    c.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  var counter = document.getElementById('det-counter');
+  if (counter) {
+    var total = cards.length;
+    counter.textContent = visible === total
+      ? total + ' species'
+      : visible + ' of ' + total + ' species';
+  }
+}
+
+function sortDetections(by) {
+  var list = document.getElementById('detection-list');
+  if (!list) return;
+  var cards = Array.from(list.querySelectorAll(':scope > .detection'));
+  cards.sort(function(a, b) {
+    var audioDiff = (b.dataset.hasAudio === '1' ? 1 : 0) -
+      (a.dataset.hasAudio === '1' ? 1 : 0);
+    if (audioDiff) return audioDiff;
+    if (by === 'count') return parseInt(b.dataset.count || '0') - parseInt(a.dataset.count || '0');
+    if (by === 'conf')  return parseFloat(b.dataset.conf || '0') - parseFloat(a.dataset.conf || '0');
+    if (by === 'az')    return (a.dataset.common || '').localeCompare(b.dataset.common || '');
+    if (by === 'time') return parseInt(a.dataset.time || '0') - parseInt(b.dataset.time || '0');
+    return parseFloat(b.dataset.conf || '0') - parseFloat(a.dataset.conf || '0');
+  });
+  cards.forEach(function(c) { list.appendChild(c); });
+}
+
+/* ---- Audio players ------------------------------------------------------- */
+/* The report references its audio by relative filename, so playback only works
+   when the sibling files are actually on disk next to it. The common failure is
+   opening report.html straight out of the .zip: Windows Explorer (and most
+   archive viewers) extract only the file you double-clicked to a temp folder
+   and leave the audio behind, so every src 404s with no explanation. Rather
+   than warn everybody up front, watch for the first real load error and explain
+   it then — the message is only shown to people who actually hit it. */
+function showAudioNotice() {
+  var html =
+    '<b>Audio files could not be found.</b> If you opened this report from ' +
+    'inside a .zip archive, extract the whole archive to a folder first and ' +
+    'then open the report again &mdash; the recordings have to sit next to ' +
+    'the report file for playback to work.';
+  /* One notice per audio-bearing card (full recording, detection clips), so the
+     explanation appears wherever the user pressed Play. */
+  document.querySelectorAll('.audio-notice').forEach(function(n) {
+    if (n.classList.contains('show')) return;
+    n.innerHTML = html;
+    n.classList.add('show');
+  });
+}
+
+function initAudioPlayers() {
+  document.querySelectorAll('.audio-player').forEach(function(player) {
+    var audio = player.querySelector('audio');
+    var btn = player.querySelector('.player-btn');
+    var range = player.querySelector('.player-range');
+    var time = player.querySelector('.player-time');
+    if (!audio || !btn || !range || !time) return;
+
+    function update() {
+      var duration = isFinite(audio.duration) ? audio.duration : 0;
+      var current = isFinite(audio.currentTime) ? audio.currentTime : 0;
+      var pct = duration > 0 ? Math.max(0, Math.min(100, current / duration * 100)) : 0;
+      range.value = String(pct);
+      range.style.setProperty('--pct', pct + '%');
+      time.textContent = fmtClock(current) + ' / ' + (duration > 0 ? fmtClock(duration) : '--:--');
+    }
+
+    btn.addEventListener('click', function() {
+      if (audio.paused) {
+        document.querySelectorAll('.audio-player audio').forEach(function(other) {
+          if (other !== audio) other.pause();
+        });
+        audio.play();
+      } else {
+        audio.pause();
+      }
+    });
+
+    range.addEventListener('input', function() {
+      var duration = isFinite(audio.duration) ? audio.duration : 0;
+      if (duration > 0) audio.currentTime = duration * (parseFloat(range.value) / 100);
+      update();
+    });
+
+    audio.addEventListener('loadedmetadata', update);
+    audio.addEventListener('timeupdate', update);
+    /* Fires when the source is missing or undecodable. Because the players use
+       preload="none", this only happens once the user actually presses Play,
+       which is exactly the moment the explanation is useful. */
+    audio.addEventListener('error', function() {
+      btn.textContent = 'Play';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.disabled = true;
+      time.textContent = 'Unavailable';
+      showAudioNotice();
+    });
+    audio.addEventListener('play', function() {
+      btn.textContent = 'Pause';
+      btn.setAttribute('aria-pressed', 'true');
+    });
+    audio.addEventListener('pause', function() {
+      btn.textContent = 'Play';
+      btn.setAttribute('aria-pressed', 'false');
+    });
+    audio.addEventListener('ended', function() {
+      btn.textContent = 'Play';
+      btn.setAttribute('aria-pressed', 'false');
+      update();
+    });
+    update();
+  });
+}
+
+/* -- Utility ----------------------------------------------------- */
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function fmtClock(seconds) {
+  seconds = Math.max(0, Math.floor(seconds || 0));
+  var h = Math.floor(seconds / 3600);
+  var m = Math.floor((seconds % 3600) / 60);
+  var s = seconds % 60;
+  if (h > 0) return h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  return m + ':' + String(s).padStart(2, '0');
+}
+
+function fmtDuration(seconds) {
+  seconds = Math.max(0, Math.round(seconds || 0));
+  var h = Math.floor(seconds / 3600);
+  var m = Math.floor((seconds % 3600) / 60);
+  var s = seconds % 60;
+  if (h > 0) return h + 'h ' + m + 'm';
+  if (m > 0) return m + 'm ' + s + 's';
+  return s + 's';
+}
+
+/* -- Boot -------------------------------------------------------- */
+window.addEventListener('load', function() {
+  initTimeline();
+  
+  initDetections();
+  initAudioPlayers();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1613 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="BirdNET Live"
+  xmlns="http://www.topografix.com/GPX/1/1"
+  xmlns:birdnet="https://birdnet-team.github.io/birdnet-live-app/gpx"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Bray Road, Lawnton</name>
+    <time>2026-12-11T19:44:42.458512Z</time>
+    <extensions><birdnet:altitude reference="unknown" accuracyMeters="3.9194247722625732" fixTime="2026-12-11T19:44:29.084Z">1.9716540566466776</birdnet:altitude></extensions>
+  </metadata>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (98.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (96.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (91.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:43.841921Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:46.699046Z</time>
+    <name>Bar-shouldered Dove</name>
+    <desc>Geopelia humeralis (97.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN04132</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271972920231143" lon="152.9713317686396">
+    <ele>53.6</ele>
+    <time>2026-12-11T19:44:48.127609Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (98.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2720606077638" lon="152.97134243315833">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:44:50.984734Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (63.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.808178663253784" fixTime="2026-12-11T19:44:50.864Z">43.40442312160769</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2720606077638" lon="152.97134243315833">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:44:53.841859Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (70.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.808178663253784" fixTime="2026-12-11T19:44:50.864Z">43.40442312160769</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2720606077638" lon="152.97134243315833">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:44:53.841859Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (63.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.808178663253784" fixTime="2026-12-11T19:44:50.864Z">43.40442312160769</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271983806591763" lon="152.971300174098">
+    <ele>42.7</ele>
+    <time>2026-12-11T19:45:02.413234Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:44:59.049Z">42.716484256496415</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27196803576125" lon="152.97129415269418">
+    <ele>42.6</ele>
+    <time>2026-12-11T19:45:13.841734Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (96.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:06.049Z">42.591307068859535</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27196803576125" lon="152.97129415269418">
+    <ele>42.6</ele>
+    <time>2026-12-11T19:45:13.841734Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (91.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:06.049Z">42.591307068859535</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27196803576125" lon="152.97129415269418">
+    <ele>42.6</ele>
+    <time>2026-12-11T19:45:15.270296Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (47.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:06.049Z">42.591307068859535</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271967441583598" lon="152.97127419861093">
+    <ele>40.0</ele>
+    <time>2026-12-11T19:45:20.984546Z</time>
+    <name>Noisy Friarbird</name>
+    <desc>Philemon corniculatus (84.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:16.156Z">40.03613679865058</birdnet:altitude><birdnet:birdnetId>BN07462</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.271967441583598" lon="152.97127419861093">
+    <ele>40.0</ele>
+    <time>2026-12-11T19:45:23.841671Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (92.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:16.156Z">40.03613679865058</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272023569755873" lon="152.9712461771577">
+    <ele>40.1</ele>
+    <time>2026-12-11T19:45:32.413046Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (56.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:24.423Z">40.055294148505226</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272095620251665" lon="152.97120262049438">
+    <ele>42.3</ele>
+    <time>2026-12-11T19:45:38.127296Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (90.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:35.178Z">42.32174975849681</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272095620251665" lon="152.97120262049438">
+    <ele>42.3</ele>
+    <time>2026-12-11T19:45:38.127296Z</time>
+    <name>Peaceful Dove</name>
+    <desc>Geopelia placida (73.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:35.178Z">42.32174975849681</birdnet:altitude><birdnet:birdnetId>BN04134</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272095620251665" lon="152.97120262049438">
+    <ele>42.3</ele>
+    <time>2026-12-11T19:45:39.555859Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (93.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:35.178Z">42.32174975849681</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:42.412984Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (99.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:48.127234Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (73.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:49.555796Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (99.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:48.127234Z</time>
+    <name>Brown Honeyeater</name>
+    <desc>Lichmera indistincta (95.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN05329</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:49.555796Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (56.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272160376172224" lon="152.97117373528562">
+    <ele>42.9</ele>
+    <time>2026-12-11T19:45:48.127234Z</time>
+    <name>Peaceful Dove</name>
+    <desc>Geopelia placida (61.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude><birdnet:birdnetId>BN04134</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27222888055529" lon="152.97120814116172">
+    <ele>43.0</ele>
+    <time>2026-12-11T19:46:00.984296Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (97.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:53.106Z">42.979077984692275</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27222888055529" lon="152.97120814116172">
+    <ele>43.0</ele>
+    <time>2026-12-11T19:46:02.412859Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (97.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:53.106Z">42.979077984692275</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272288016147172" lon="152.97125208688814">
+    <ele>42.8</ele>
+    <time>2026-12-11T19:46:02.412859Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (86.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:46:01.853Z">42.83574200355679</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272288016147172" lon="152.97125208688814">
+    <ele>42.8</ele>
+    <time>2026-12-11T19:46:09.555671Z</time>
+    <name>Scarlet Myzomela</name>
+    <desc>Myzomela sanguinolenta (61.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:46:01.853Z">42.83574200355679</birdnet:altitude><birdnet:birdnetId>BN06433</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272288016147172" lon="152.97125208688814">
+    <ele>42.8</ele>
+    <time>2026-12-11T19:46:08.127109Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (79.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:46:01.853Z">42.83574200355679</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272356693711643" lon="152.97127057451">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:46:13.841359Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (97.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.113116264343262" fixTime="2026-12-11T19:46:09.944Z">43.383715348132775</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272356693711643" lon="152.97127057451">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:46:16.698484Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (97.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.113116264343262" fixTime="2026-12-11T19:46:09.944Z">43.383715348132775</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272356693711643" lon="152.97127057451">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:46:18.127046Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (49.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.113116264343262" fixTime="2026-12-11T19:46:09.944Z">43.383715348132775</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272456519184036" lon="152.971285584831">
+    <ele>44.9</ele>
+    <time>2026-12-11T19:46:29.555546Z</time>
+    <name>Olive-backed Oriole</name>
+    <desc>Oriolus sagittatus (67.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.136740684509277" fixTime="2026-12-11T19:46:21.000Z">44.91638402383676</birdnet:altitude><birdnet:birdnetId>BN06851</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27250639029889" lon="152.971299729964">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:46:30.984109Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (69.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.6860499382019043" fixTime="2026-12-11T19:46:29.051Z">45.49267113104546</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27250639029889" lon="152.971299729964">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:46:30.984109Z</time>
+    <name>Noisy Friarbird</name>
+    <desc>Philemon corniculatus (58.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.6860499382019043" fixTime="2026-12-11T19:46:29.051Z">45.49267113104546</birdnet:altitude><birdnet:birdnetId>BN07462</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27250639029889" lon="152.971299729964">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:46:26.698421Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (55.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.6860499382019043" fixTime="2026-12-11T19:46:29.051Z">45.49267113104546</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27250639029889" lon="152.971299729964">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:46:32.412671Z</time>
+    <name>Laughing Kookaburra</name>
+    <desc>Dacelo novaeguineae (65.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.6860499382019043" fixTime="2026-12-11T19:46:29.051Z">45.49267113104546</birdnet:altitude><birdnet:birdnetId>BN03046</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27250639029889" lon="152.971299729964">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:46:30.984109Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (53.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.6860499382019043" fixTime="2026-12-11T19:46:29.051Z">45.49267113104546</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2725243467905" lon="152.97130050839775">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:46:43.841171Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (99.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0697970390319824" fixTime="2026-12-11T19:46:35.972Z">44.064727053976924</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2725243467905" lon="152.97130050839775">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:46:43.841171Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (96.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0697970390319824" fixTime="2026-12-11T19:46:35.972Z">44.064727053976924</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272558279475483" lon="152.97127921929277">
+    <ele>42.8</ele>
+    <time>2026-12-11T19:46:49.555421Z</time>
+    <name>Scarlet Myzomela</name>
+    <desc>Myzomela sanguinolenta (55.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.3984715938568115" fixTime="2026-12-11T19:46:45.926Z">42.79174692849483</birdnet:altitude><birdnet:birdnetId>BN06433</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27258649871316" lon="152.97117274582538">
+    <ele>41.2</ele>
+    <time>2026-12-11T19:47:02.412484Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.661581039428711" fixTime="2026-12-11T19:46:56.953Z">41.192769837484754</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272593503739472" lon="152.97112032748976">
+    <ele>41.6</ele>
+    <time>2026-12-11T19:47:06.698171Z</time>
+    <name>Indian Cuckoo</name>
+    <desc>Cuculus micropterus (97.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:04.154Z">41.64683197250709</birdnet:altitude><birdnet:birdnetId>BN02855</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272593503739472" lon="152.97112032748976">
+    <ele>41.6</ele>
+    <time>2026-12-11T19:47:10.983859Z</time>
+    <name>Peaceful Dove</name>
+    <desc>Geopelia placida (64.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:04.154Z">41.64683197250709</birdnet:altitude><birdnet:birdnetId>BN04134</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272593503739472" lon="152.97112032748976">
+    <ele>41.6</ele>
+    <time>2026-12-11T19:47:13.840984Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (55.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:04.154Z">41.64683197250709</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27261597843892" lon="152.97100944930858">
+    <ele>41.7</ele>
+    <time>2026-12-11T19:47:16.698109Z</time>
+    <name>Mistletoebird</name>
+    <desc>Dicaeum hirundinaceum (86.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1861894130706787" fixTime="2026-12-11T19:47:14.092Z">41.70743058170788</birdnet:altitude><birdnet:birdnetId>BN03177</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27261597843892" lon="152.97100944930858">
+    <ele>41.7</ele>
+    <time>2026-12-11T19:47:22.412359Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (98.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1861894130706787" fixTime="2026-12-11T19:47:14.092Z">41.70743058170788</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:25.269484Z</time>
+    <name>Green Oriole</name>
+    <desc>Oriolus flavocinctus (95.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN06838</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:25.269484Z</time>
+    <name>Bar-shouldered Dove</name>
+    <desc>Geopelia humeralis (64.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN04132</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:25.269484Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:26.698046Z</time>
+    <name>Spangled Drongo</name>
+    <desc>Dicrurus bracteatus (94.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN03211</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:25.269484Z</time>
+    <name>Olive-backed Oriole</name>
+    <desc>Oriolus sagittatus (51.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN06851</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:28.126609Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (98.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:25.269484Z</time>
+    <name>Brown Honeyeater</name>
+    <desc>Lichmera indistincta (46.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN05329</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:26.698046Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (49.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:26.698046Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (63.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:32.412296Z</time>
+    <name>Laughing Kookaburra</name>
+    <desc>Dacelo novaeguineae (64.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN03046</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272669765686032" lon="152.9710009043416">
+    <ele>43.4</ele>
+    <time>2026-12-11T19:47:30.983734Z</time>
+    <name>Australian King Parrot</name>
+    <desc>Alisterus scapularis (56.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:22.957Z">43.39794124157764</birdnet:altitude><birdnet:birdnetId>BN00306</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:33.840859Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (56.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:30.983734Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:35.269421Z</time>
+    <name>Blue-faced Honeyeater</name>
+    <desc>Entomyzon cyanotis (65.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN03543</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:35.269421Z</time>
+    <name>Little Friarbird</name>
+    <desc>Philemon citreogularis (51.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN07460</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:39.555109Z</time>
+    <name>Australian Rufous Fantail</name>
+    <desc>Rhipidura rufifrons (62.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN08884</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272702444811642" lon="152.97099760588748">
+    <ele>44.0</ele>
+    <time>2026-12-11T19:47:39.555109Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (94.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:30.993Z">43.95354951578862</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:45.269359Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (91.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:46.697921Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (93.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:46.697921Z</time>
+    <name>Blue-faced Honeyeater</name>
+    <desc>Entomyzon cyanotis (67.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN03543</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:43.840796Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (85.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:49.555046Z</time>
+    <name>Australian Rufous Fantail</name>
+    <desc>Rhipidura rufifrons (90.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN08884</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:46.697921Z</time>
+    <name>Bar-shouldered Dove</name>
+    <desc>Geopelia humeralis (81.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN04132</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:46.697921Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (78.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272716291591546" lon="152.97099733697115">
+    <ele>43.7</ele>
+    <time>2026-12-11T19:47:46.697921Z</time>
+    <name>Eastern Whipbird</name>
+    <desc>Psophodes olivaceus (69.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:39.642Z">43.72112555050775</birdnet:altitude><birdnet:birdnetId>BN08375</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272776534492547" lon="152.97101544729162">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:47:52.412171Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:48.163Z">44.130993838183315</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272776534492547" lon="152.97101544729162">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:47:52.412171Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (98.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:48.163Z">44.130993838183315</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272776534492547" lon="152.97101544729162">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:47:56.697859Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (65.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:48.163Z">44.130993838183315</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272776534492547" lon="152.97101544729162">
+    <ele>44.1</ele>
+    <time>2026-12-11T19:47:56.697859Z</time>
+    <name>Blue-faced Honeyeater</name>
+    <desc>Entomyzon cyanotis (57.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:48.163Z">44.130993838183315</birdnet:altitude><birdnet:birdnetId>BN03543</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272864119647718" lon="152.97097582911059">
+    <ele>43.6</ele>
+    <time>2026-12-11T19:48:12.412046Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (98.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.042969226837158" fixTime="2026-12-11T19:48:07.945Z">43.61964496824148</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272864119647718" lon="152.97097582911059">
+    <ele>43.6</ele>
+    <time>2026-12-11T19:48:12.412046Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (94.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.042969226837158" fixTime="2026-12-11T19:48:07.945Z">43.61964496824148</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272864119647718" lon="152.97097582911059">
+    <ele>43.6</ele>
+    <time>2026-12-11T19:48:13.840609Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (56.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.042969226837158" fixTime="2026-12-11T19:48:07.945Z">43.61964496824148</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272939465443677" lon="152.9709214792415">
+    <ele>44.9</ele>
+    <time>2026-12-11T19:48:16.697734Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (80.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0837109088897705" fixTime="2026-12-11T19:48:16.985Z">44.90673534351158</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272939465443677" lon="152.9709214792415">
+    <ele>44.9</ele>
+    <time>2026-12-11T19:48:18.126296Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (70.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0837109088897705" fixTime="2026-12-11T19:48:16.985Z">44.90673534351158</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.272939465443677" lon="152.9709214792415">
+    <ele>44.9</ele>
+    <time>2026-12-11T19:48:22.411984Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (68.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0837109088897705" fixTime="2026-12-11T19:48:16.985Z">44.90673534351158</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2729973147788" lon="152.97086149766758">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:48:33.840484Z</time>
+    <name>Magpie-lark</name>
+    <desc>Grallina cyanoleuca (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:25.271Z">45.29659668079074</birdnet:altitude><birdnet:birdnetId>BN04332</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2729973147788" lon="152.97086149766758">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:48:32.411921Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (95.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:25.271Z">45.29659668079074</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2729973147788" lon="152.97086149766758">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:48:28.126234Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (65.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:25.271Z">45.29659668079074</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27307304389498" lon="152.97081982714636">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:48:33.840484Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:35.059Z">45.32769307214063</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27307304389498" lon="152.97081982714636">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:48:39.554734Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (96.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:35.059Z">45.32769307214063</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273141703263004" lon="152.97079762845166">
+    <ele>45.1</ele>
+    <time>2026-12-11T19:48:52.411796Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (93.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1391913890838623" fixTime="2026-12-11T19:48:42.952Z">45.127722720371445</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273141703263004" lon="152.97079762845166">
+    <ele>45.1</ele>
+    <time>2026-12-11T19:48:49.554671Z</time>
+    <name>Pale-vented Bush-hen</name>
+    <desc>Amaurornis moluccana (93.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1391913890838623" fixTime="2026-12-11T19:48:42.952Z">45.127722720371445</birdnet:altitude><birdnet:birdnetId>BN00329</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273141703263004" lon="152.97079762845166">
+    <ele>45.1</ele>
+    <time>2026-12-11T19:48:53.840359Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (83.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1391913890838623" fixTime="2026-12-11T19:48:42.952Z">45.127722720371445</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27319948972592" lon="152.9707814179163">
+    <ele>45.2</ele>
+    <time>2026-12-11T19:48:52.411796Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (84.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0275588035583496" fixTime="2026-12-11T19:48:51.174Z">45.17787172758217</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27319948972592" lon="152.9707814179163">
+    <ele>45.2</ele>
+    <time>2026-12-11T19:48:59.554609Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (60.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0275588035583496" fixTime="2026-12-11T19:48:51.174Z">45.17787172758217</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27319948972592" lon="152.9707814179163">
+    <ele>45.2</ele>
+    <time>2026-12-11T19:49:00.983171Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (82.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0275588035583496" fixTime="2026-12-11T19:48:51.174Z">45.17787172758217</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27319948972592" lon="152.9707814179163">
+    <ele>45.2</ele>
+    <time>2026-12-11T19:48:59.554609Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (59.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0275588035583496" fixTime="2026-12-11T19:48:51.174Z">45.17787172758217</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273200273057956" lon="152.97077991754978">
+    <ele>45.0</ele>
+    <time>2026-12-11T19:49:03.840296Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (98.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:00.093Z">45.01790719626102</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273200273057956" lon="152.97077991754978">
+    <ele>45.0</ele>
+    <time>2026-12-11T19:49:03.840296Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (59.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:00.093Z">45.01790719626102</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273200273057956" lon="152.97077991754978">
+    <ele>45.0</ele>
+    <time>2026-12-11T19:49:03.840296Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (57.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:00.093Z">45.01790719626102</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273200273057956" lon="152.97077991754978">
+    <ele>45.0</ele>
+    <time>2026-12-11T19:49:03.840296Z</time>
+    <name>Eastern Whipbird</name>
+    <desc>Psophodes olivaceus (54.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:00.093Z">45.01790719626102</birdnet:altitude><birdnet:birdnetId>BN08375</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273210439679982" lon="152.9707727551461">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:49:12.411671Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (77.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:09.658Z">45.300549894834525</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273210439679982" lon="152.9707727551461">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:49:12.411671Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (65.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:09.658Z">45.300549894834525</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273210439679982" lon="152.9707727551461">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:49:18.125921Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (60.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:09.658Z">45.300549894834525</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273210439679982" lon="152.9707727551461">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:49:18.125921Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (94.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:09.658Z">45.300549894834525</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273210439679982" lon="152.9707727551461">
+    <ele>45.3</ele>
+    <time>2026-12-11T19:49:18.125921Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (59.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:49:09.658Z">45.300549894834525</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27329025642052" lon="152.9707525168731">
+    <ele>45.7</ele>
+    <time>2026-12-11T19:49:22.411609Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (68.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.2158806324005127" fixTime="2026-12-11T19:49:19.972Z">45.74165279699244</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27329025642052" lon="152.9707525168731">
+    <ele>45.7</ele>
+    <time>2026-12-11T19:49:23.840171Z</time>
+    <name>Lewin&apos;s Honeyeater</name>
+    <desc>Meliphaga lewinii (97.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.2158806324005127" fixTime="2026-12-11T19:49:19.972Z">45.74165279699244</birdnet:altitude><birdnet:birdnetId>BN05854</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27329025642052" lon="152.9707525168731">
+    <ele>45.7</ele>
+    <time>2026-12-11T19:49:19.554484Z</time>
+    <name>Eastern Whipbird</name>
+    <desc>Psophodes olivaceus (59.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.2158806324005127" fixTime="2026-12-11T19:49:19.972Z">45.74165279699244</birdnet:altitude><birdnet:birdnetId>BN08375</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27336732967977" lon="152.97072801047426">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:49:32.411546Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (98.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5146827697753906" fixTime="2026-12-11T19:49:28.931Z">45.47174629201836</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27336732967977" lon="152.97072801047426">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:49:30.982984Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (76.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5146827697753906" fixTime="2026-12-11T19:49:28.931Z">45.47174629201836</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27336732967977" lon="152.97072801047426">
+    <ele>45.5</ele>
+    <time>2026-12-11T19:49:30.982984Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (57.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5146827697753906" fixTime="2026-12-11T19:49:28.931Z">45.47174629201836</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27344676022765" lon="152.97067149304854">
+    <ele>46.3</ele>
+    <time>2026-12-11T19:49:46.697171Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (80.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.815502643585205" fixTime="2026-12-11T19:49:37.986Z">46.31425164488948</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27350693627878" lon="152.9705867757719">
+    <ele>47.0</ele>
+    <time>2026-12-11T19:49:55.268546Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.8114936351776123" fixTime="2026-12-11T19:49:47.007Z">46.9877192293287</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27350693627878" lon="152.9705867757719">
+    <ele>47.0</ele>
+    <time>2026-12-11T19:49:56.697109Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (98.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.8114936351776123" fixTime="2026-12-11T19:49:47.007Z">46.9877192293287</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27355093449821" lon="152.97048097799365">
+    <ele>50.4</ele>
+    <time>2026-12-11T19:49:59.554234Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (90.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.560892343521118" fixTime="2026-12-11T19:49:55.963Z">50.38501377304065</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27355093449821" lon="152.97048097799365">
+    <ele>50.4</ele>
+    <time>2026-12-11T19:49:56.697109Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (56.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.560892343521118" fixTime="2026-12-11T19:49:55.963Z">50.38501377304065</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273594586623016" lon="152.97039574150023">
+    <ele>51.1</ele>
+    <time>2026-12-11T19:50:10.982734Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (97.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:05.104Z">51.118807730106425</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273594586623016" lon="152.97039574150023">
+    <ele>51.1</ele>
+    <time>2026-12-11T19:50:10.982734Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (72.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:05.104Z">51.118807730106425</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273740961564666" lon="152.9704550387756">
+    <ele>53.3</ele>
+    <time>2026-12-11T19:50:20.982671Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:22.480Z">53.287101520437595</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273740961564666" lon="152.9704550387756">
+    <ele>53.3</ele>
+    <time>2026-12-11T19:50:25.268359Z</time>
+    <name>Striated Pardalote</name>
+    <desc>Pardalotus striatus (62.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:22.480Z">53.287101520437595</birdnet:altitude><birdnet:birdnetId>BN07121</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273740961564666" lon="152.9704550387756">
+    <ele>53.3</ele>
+    <time>2026-12-11T19:50:26.696921Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (80.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:22.480Z">53.287101520437595</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273740961564666" lon="152.9704550387756">
+    <ele>53.3</ele>
+    <time>2026-12-11T19:50:26.696921Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (45.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:22.480Z">53.287101520437595</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2737734068171" lon="152.97053472535265">
+    <ele>55.5</ele>
+    <time>2026-12-11T19:50:30.982609Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (70.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:30.974Z">55.50281485425725</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2737734068171" lon="152.97053472535265">
+    <ele>55.5</ele>
+    <time>2026-12-11T19:50:35.268296Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (65.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:30.974Z">55.50281485425725</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27382789091343" lon="152.970637850954">
+    <ele>58.1</ele>
+    <time>2026-12-11T19:50:39.553984Z</time>
+    <name>Bark Squeaker</name>
+    <desc>Atrapsalta corticina (87.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:42.038Z">58.098279053135734</birdnet:altitude><birdnet:birdnetId>BN20575</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27382789091343" lon="152.970637850954">
+    <ele>58.1</ele>
+    <time>2026-12-11T19:50:50.982484Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (84.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:42.038Z">58.098279053135734</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273828099253457" lon="152.9706462278992">
+    <ele>57.0</ele>
+    <time>2026-12-11T19:50:50.982484Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (57.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:47.900Z">56.992352479077944</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273828099253457" lon="152.9706462278992">
+    <ele>57.0</ele>
+    <time>2026-12-11T19:50:50.982484Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (97.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:47.900Z">56.992352479077944</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273883618966728" lon="152.9707610738724">
+    <ele>56.7</ele>
+    <time>2026-12-11T19:51:02.410984Z</time>
+    <name>Bark Squeaker</name>
+    <desc>Atrapsalta corticina (91.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:57.897Z">56.674435643067206</birdnet:altitude><birdnet:birdnetId>BN20575</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273883618966728" lon="152.9707610738724">
+    <ele>56.7</ele>
+    <time>2026-12-11T19:51:02.410984Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (99.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:57.897Z">56.674435643067206</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273883618966728" lon="152.9707610738724">
+    <ele>56.7</ele>
+    <time>2026-12-11T19:51:00.982421Z</time>
+    <name>Double-spotted Cicada</name>
+    <desc>Galanga labeculata (92.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:57.897Z">56.674435643067206</birdnet:altitude><birdnet:birdnetId>BN22337</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27394560590182" lon="152.97085399090633">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:51:10.982359Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (93.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:07.967Z">54.203235901724554</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27394560590182" lon="152.97085399090633">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:51:09.553796Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (52.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:07.967Z">54.203235901724554</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27394560590182" lon="152.97085399090633">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:51:10.982359Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (67.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:07.967Z">54.203235901724554</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273976311449406" lon="152.97093709349818">
+    <ele>54.5</ele>
+    <time>2026-12-11T19:51:18.125171Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (40.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:16.965Z">54.501924260340765</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.273976311449406" lon="152.97093709349818">
+    <ele>54.5</ele>
+    <time>2026-12-11T19:51:22.410859Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (91.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:16.965Z">54.501924260340765</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274025750733557" lon="152.9710271353349">
+    <ele>53.2</ele>
+    <time>2026-12-11T19:51:32.410796Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (81.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:26.165Z">53.21440084048957</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274025750733557" lon="152.9710271353349">
+    <ele>53.2</ele>
+    <time>2026-12-11T19:51:33.839359Z</time>
+    <name>Black-faced Cuckooshrike</name>
+    <desc>Coracina novaehollandiae (56.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:26.165Z">53.21440084048957</birdnet:altitude><birdnet:birdnetId>BN02587</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274025750733557" lon="152.9710271353349">
+    <ele>53.2</ele>
+    <time>2026-12-11T19:51:35.267921Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (97.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:26.165Z">53.21440084048957</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274070766041365" lon="152.97112090346582">
+    <ele>53.7</ele>
+    <time>2026-12-11T19:51:38.125046Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (83.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:34.990Z">53.66488052841806</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274070766041365" lon="152.97112090346582">
+    <ele>53.7</ele>
+    <time>2026-12-11T19:51:38.125046Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (69.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:34.990Z">53.66488052841806</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274070766041365" lon="152.97112090346582">
+    <ele>53.7</ele>
+    <time>2026-12-11T19:51:35.267921Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (48.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:34.990Z">53.66488052841806</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274070766041365" lon="152.97112090346582">
+    <ele>53.7</ele>
+    <time>2026-12-11T19:51:38.125046Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (60.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:34.990Z">53.66488052841806</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274070766041365" lon="152.97112090346582">
+    <ele>53.7</ele>
+    <time>2026-12-11T19:51:43.839296Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (57.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:34.990Z">53.66488052841806</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274112136570086" lon="152.97124281971767">
+    <ele>53.9</ele>
+    <time>2026-12-11T19:51:42.410734Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (52.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:44.013Z">53.88542324825829</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27416477950287" lon="152.97131362730283">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:51:58.124921Z</time>
+    <name>Masked Lapwing</name>
+    <desc>Vanellus miles (97.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:52.945Z">54.08402785792799</birdnet:altitude><birdnet:birdnetId>BN10657</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27416477950287" lon="152.97131362730283">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:52:02.410609Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (95.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:52.945Z">54.08402785792799</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27416477950287" lon="152.97131362730283">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:51:59.553484Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (93.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:51:52.945Z">54.08402785792799</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27422185431264" lon="152.97139961300024">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:52:03.839171Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (91.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:02.007Z">55.967212166477665</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27422185431264" lon="152.97139961300024">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:52:05.267734Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (75.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:02.007Z">55.967212166477665</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:15.267671Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (98.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:15.267671Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (90.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:15.267671Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (99.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:16.696234Z</time>
+    <name>Olive-backed Oriole</name>
+    <desc>Oriolus sagittatus (58.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN06851</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:19.553359Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (68.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:19.553359Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (66.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27425679896016" lon="152.9714834831399">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:52:16.696234Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (45.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:10.974Z">56.572501435844124</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274305648999377" lon="152.97157344392383">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:52:22.410484Z</time>
+    <name>Paperbark Cicada</name>
+    <desc>Telmapsalta hackeri (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:20.003Z">56.22593971618785</birdnet:altitude><birdnet:birdnetId>BN26426</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274360442577365" lon="152.97168278238374">
+    <ele>57.1</ele>
+    <time>2026-12-11T19:52:28.124734Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (70.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:28.894Z">57.08063198756495</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274406891615495" lon="152.97179563536656">
+    <ele>57.8</ele>
+    <time>2026-12-11T19:52:42.410359Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (64.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:38.014Z">57.76358334386863</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2744595503154" lon="152.97188075739805">
+    <ele>57.7</ele>
+    <time>2026-12-11T19:52:53.838859Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (73.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:47.088Z">57.6586560755463</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.2744595503154" lon="152.97188075739805">
+    <ele>57.7</ele>
+    <time>2026-12-11T19:52:53.838859Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (88.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:47.088Z">57.6586560755463</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274546066626655" lon="152.97196157697755">
+    <ele>58.6</ele>
+    <time>2026-12-11T19:53:03.838796Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (90.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:57.074Z">58.64516933303341</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274585286442466" lon="152.97200694020216">
+    <ele>57.8</ele>
+    <time>2026-12-11T19:53:09.553046Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (97.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:04.012Z">57.753125422335884</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274585286442466" lon="152.97200694020216">
+    <ele>57.8</ele>
+    <time>2026-12-11T19:53:05.267359Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (49.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:04.012Z">57.753125422335884</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274585286442466" lon="152.97200694020216">
+    <ele>57.8</ele>
+    <time>2026-12-11T19:53:09.553046Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (56.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:04.012Z">57.753125422335884</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274585286442466" lon="152.97200694020216">
+    <ele>57.8</ele>
+    <time>2026-12-11T19:53:10.981609Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (64.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:04.012Z">57.753125422335884</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274657874320262" lon="152.97204247606683">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:53:18.124421Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (86.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:11.949Z">56.003695647166765</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274657874320262" lon="152.97204247606683">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:53:19.552984Z</time>
+    <name>Little Friarbird</name>
+    <desc>Philemon citreogularis (64.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:11.949Z">56.003695647166765</birdnet:altitude><birdnet:birdnetId>BN07460</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274657874320262" lon="152.97204247606683">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:53:19.552984Z</time>
+    <name>Noisy Friarbird</name>
+    <desc>Philemon corniculatus (59.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:11.949Z">56.003695647166765</birdnet:altitude><birdnet:birdnetId>BN07462</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274784178589517" lon="152.97209053768435">
+    <ele>54.4</ele>
+    <time>2026-12-11T19:53:25.267234Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:22.966Z">54.358543818855196</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274784178589517" lon="152.97209053768435">
+    <ele>54.4</ele>
+    <time>2026-12-11T19:53:25.267234Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:22.966Z">54.358543818855196</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274784178589517" lon="152.97209053768435">
+    <ele>54.4</ele>
+    <time>2026-12-11T19:53:25.267234Z</time>
+    <name>Noisy Friarbird</name>
+    <desc>Philemon corniculatus (59.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:22.966Z">54.358543818855196</birdnet:altitude><birdnet:birdnetId>BN07462</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274784178589517" lon="152.97209053768435">
+    <ele>54.4</ele>
+    <time>2026-12-11T19:53:25.267234Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (99.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:22.966Z">54.358543818855196</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274784178589517" lon="152.97209053768435">
+    <ele>54.4</ele>
+    <time>2026-12-11T19:53:30.981484Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (74.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:22.966Z">54.358543818855196</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274861965663405" lon="152.9721260934969">
+    <ele>55.0</ele>
+    <time>2026-12-11T19:53:33.838609Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (53.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:31.063Z">55.026685779468025</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274976091689894" lon="152.97217893487928">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:53:45.267109Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (87.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:40.991Z">56.17431956331987</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.274976091689894" lon="152.97217893487928">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:53:49.552796Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (98.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:40.991Z">56.17431956331987</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27506237014212" lon="152.9722274452895">
+    <ele>56.3</ele>
+    <time>2026-12-11T19:53:58.124171Z</time>
+    <name>Little Corella</name>
+    <desc>Cacatua sanguinea (67.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:50.046Z">56.310745714476106</birdnet:altitude><birdnet:birdnetId>BN01351</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27506237014212" lon="152.9722274452895">
+    <ele>56.3</ele>
+    <time>2026-12-11T19:53:53.838484Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (59.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:50.046Z">56.310745714476106</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275141602802396" lon="152.97226987544872">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:54:03.838421Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:58.974Z">55.950642229717715</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275141602802396" lon="152.97226987544872">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:54:03.838421Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (92.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:58.974Z">55.950642229717715</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27521224473332" lon="152.9723207390257">
+    <ele>55.2</ele>
+    <time>2026-12-11T19:54:09.552671Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (70.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:06.992Z">55.201070507281344</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27521224473332" lon="152.9723207390257">
+    <ele>55.2</ele>
+    <time>2026-12-11T19:54:09.552671Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (54.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:06.992Z">55.201070507281344</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27521224473332" lon="152.9723207390257">
+    <ele>55.2</ele>
+    <time>2026-12-11T19:54:09.552671Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (42.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:06.992Z">55.201070507281344</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27521224473332" lon="152.9723207390257">
+    <ele>55.2</ele>
+    <time>2026-12-11T19:54:15.266921Z</time>
+    <name>Noisy Friarbird</name>
+    <desc>Philemon corniculatus (60.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:06.992Z">55.201070507281344</birdnet:altitude><birdnet:birdnetId>BN07462</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27531567901465" lon="152.97237792887842">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:54:20.981171Z</time>
+    <name>Pied Butcherbird</name>
+    <desc>Cracticus nigrogularis (53.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:17.019Z">56.63355396731178</birdnet:altitude><birdnet:birdnetId>BN02721</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27531567901465" lon="152.97237792887842">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:54:19.552609Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (70.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:17.019Z">56.63355396731178</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27531567901465" lon="152.97237792887842">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:54:22.409734Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (53.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:17.019Z">56.63355396731178</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275413665230637" lon="152.97241094448097">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:54:28.123984Z</time>
+    <name>Channel-billed Cuckoo</name>
+    <desc>Scythrops novaehollandiae (97.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:25.954Z">56.58897004817901</birdnet:altitude><birdnet:birdnetId>BN09196</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275413665230637" lon="152.97241094448097">
+    <ele>56.6</ele>
+    <time>2026-12-11T19:54:32.409671Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (67.9%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:25.954Z">56.58897004817901</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27550468268895" lon="152.9724503768595">
+    <ele>57.2</ele>
+    <time>2026-12-11T19:54:32.409671Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (46.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:35.068Z">57.175582361648054</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27550468268895" lon="152.9724503768595">
+    <ele>57.2</ele>
+    <time>2026-12-11T19:54:38.123921Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:35.068Z">57.175582361648054</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275588070911013" lon="152.97247181677116">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:54:43.838171Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (99.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:43.901Z">56.202842076138936</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275588070911013" lon="152.97247181677116">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:54:46.695296Z</time>
+    <name>Australasian Figbird</name>
+    <desc>Sphecotheres vieilloti (99.6%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:43.901Z">56.202842076138936</birdnet:altitude><birdnet:birdnetId>BN09406</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275588070911013" lon="152.97247181677116">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:54:45.266734Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (51.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:43.901Z">56.202842076138936</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275588070911013" lon="152.97247181677116">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:54:48.123859Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (47.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:43.901Z">56.202842076138936</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275588070911013" lon="152.97247181677116">
+    <ele>56.2</ele>
+    <time>2026-12-11T19:54:52.409546Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (91.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:43.901Z">56.202842076138936</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275724901207745" lon="152.97245839562487">
+    <ele>55.3</ele>
+    <time>2026-12-11T19:54:53.838109Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (65.1%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:54.108Z">55.3482604401427</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275724901207745" lon="152.97245839562487">
+    <ele>55.3</ele>
+    <time>2026-12-11T19:54:58.123796Z</time>
+    <name>Pale-headed Rosella</name>
+    <desc>Platycercus adscitus (61.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:54.108Z">55.3482604401427</birdnet:altitude><birdnet:birdnetId>BN07820</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275724901207745" lon="152.97245839562487">
+    <ele>55.3</ele>
+    <time>2026-12-11T19:55:00.980921Z</time>
+    <name>Channel-billed Cuckoo</name>
+    <desc>Scythrops novaehollandiae (98.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:54.108Z">55.3482604401427</birdnet:altitude><birdnet:birdnetId>BN09196</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275794398338874" lon="152.972448502621">
+    <ele>55.7</ele>
+    <time>2026-12-11T19:55:08.123734Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (83.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:02.026Z">55.66790722611717</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275794398338874" lon="152.972448502621">
+    <ele>55.7</ele>
+    <time>2026-12-11T19:55:10.980859Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:02.026Z">55.66790722611717</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275794398338874" lon="152.972448502621">
+    <ele>55.7</ele>
+    <time>2026-12-11T19:55:10.980859Z</time>
+    <name>Bar-shouldered Dove</name>
+    <desc>Geopelia humeralis (63.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:02.026Z">55.66790722611717</birdnet:altitude><birdnet:birdnetId>BN04132</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275794398338874" lon="152.972448502621">
+    <ele>55.7</ele>
+    <time>2026-12-11T19:55:08.123734Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (57.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:02.026Z">55.66790722611717</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275869776243166" lon="152.97243672478223">
+    <ele>55.5</ele>
+    <time>2026-12-11T19:55:12.409421Z</time>
+    <name>Pied Currawong</name>
+    <desc>Strepera graculina (74.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:09.949Z">55.460012208822135</birdnet:altitude><birdnet:birdnetId>BN09617</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275982526581398" lon="152.9724408609703">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:55:22.409359Z</time>
+    <name>Grey-cowled Wood Rail</name>
+    <desc>Aramides cajaneus (99.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude><birdnet:birdnetId>BN00774</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275982526581398" lon="152.9724408609703">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:55:23.837921Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (68.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275982526581398" lon="152.9724408609703">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:55:23.837921Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (65.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275982526581398" lon="152.9724408609703">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:55:25.266484Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (52.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.275982526581398" lon="152.9724408609703">
+    <ele>54.2</ele>
+    <time>2026-12-11T19:55:25.266484Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (97.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27603437981849" lon="152.97250081765">
+    <ele>54.0</ele>
+    <time>2026-12-11T19:55:38.123546Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (92.8%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:37.004Z">53.98797921435388</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27603437981849" lon="152.97250081765">
+    <ele>54.0</ele>
+    <time>2026-12-11T19:55:42.409234Z</time>
+    <name>Grey Shrikethrush</name>
+    <desc>Colluricincla harmonica (84.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:37.004Z">53.98797921435388</birdnet:altitude><birdnet:birdnetId>BN02446</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.27603437981849" lon="152.97250081765">
+    <ele>54.0</ele>
+    <time>2026-12-11T19:55:46.694921Z</time>
+    <name>Pacific Koel</name>
+    <desc>Eudynamys orientalis (97.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:37.004Z">53.98797921435388</birdnet:altitude><birdnet:birdnetId>BN03670</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276059316341385" lon="152.97264084831298">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:55:46.694921Z</time>
+    <name>Australian Magpie</name>
+    <desc>Gymnorhina tibicen (66.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:46.974Z">55.983807120059105</birdnet:altitude><birdnet:birdnetId>BN04391</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276059316341385" lon="152.97264084831298">
+    <ele>56.0</ele>
+    <time>2026-12-11T19:55:49.552046Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (58.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:46.974Z">55.983807120059105</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276062897943493" lon="152.97274950921502">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:56:03.837671Z</time>
+    <name>Grey Butcherbird</name>
+    <desc>Cracticus torquatus (66.5%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:55.695Z">54.08240723015122</birdnet:altitude><birdnet:birdnetId>BN02722</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276062897943493" lon="152.97274950921502">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:56:05.266234Z</time>
+    <name>Rainbow Lorikeet</name>
+    <desc>Trichoglossus moluccanus (97.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:55.695Z">54.08240723015122</birdnet:altitude><birdnet:birdnetId>BN10302</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276062897943493" lon="152.97274950921502">
+    <ele>54.1</ele>
+    <time>2026-12-11T19:56:00.980546Z</time>
+    <name>Spangled Drongo</name>
+    <desc>Dicrurus bracteatus (69.2%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:55.695Z">54.08240723015122</birdnet:altitude><birdnet:birdnetId>BN03211</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276075697682156" lon="152.9728350945689">
+    <ele>55.1</ele>
+    <time>2026-12-11T19:56:09.551921Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (63.3%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:56:04.968Z">55.0589717516777</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276075697682156" lon="152.9728350945689">
+    <ele>55.1</ele>
+    <time>2026-12-11T19:56:09.551921Z</time>
+    <name>Noisy Miner</name>
+    <desc>Manorina melanocephala (91.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:56:04.968Z">55.0589717516777</birdnet:altitude><birdnet:birdnetId>BN05647</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276121672782313" lon="152.972930064948">
+    <ele>56.1</ele>
+    <time>2026-12-11T19:56:19.551859Z</time>
+    <name>Brown Bunyip</name>
+    <desc>Tamasa tristigma (72.7%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.2508738040924072" fixTime="2026-12-11T19:56:13.964Z">56.090650609924694</birdnet:altitude><birdnet:birdnetId>BN26365</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276172276001606" lon="152.97301101971507">
+    <ele>55.5</ele>
+    <time>2026-12-11T19:56:28.123234Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (44.4%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5349490642547607" fixTime="2026-12-11T19:56:23.043Z">55.4520633955054</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <wpt lat="-27.276175894902558" lon="152.97311506615955">
+    <ele>56.4</ele>
+    <time>2026-12-11T19:56:29.551796Z</time>
+    <name>Torresian Crow</name>
+    <desc>Corvus orru (57.0%)</desc>
+    <extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1932930946350098" fixTime="2026-12-11T19:56:31.925Z">56.41895910424182</birdnet:altitude><birdnet:birdnetId>BN02640</birdnet:birdnetId></extensions>
+  </wpt>
+  <trk>
+    <name>Bray Road, Lawnton</name>
+    <trkseg>
+      <trkpt lat="-27.271972920231143" lon="152.9713317686396"><ele>53.6</ele><time>2026-12-11T19:44:44.626Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="19.558622360229492" fixTime="2026-12-11T19:44:44.626Z">53.622732027533935</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.271967441583598" lon="152.97127419861093"><ele>40.0</ele><time>2026-12-11T19:45:16.156Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:16.156Z">40.03613679865058</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.272160376172224" lon="152.97117373528562"><ele>42.9</ele><time>2026-12-11T19:45:44.055Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:45:44.055Z">42.88078589226693</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.272356693711643" lon="152.97127057451"><ele>43.4</ele><time>2026-12-11T19:46:09.944Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="4.113116264343262" fixTime="2026-12-11T19:46:09.944Z">43.383715348132775</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.272558279475483" lon="152.97127921929277"><ele>42.8</ele><time>2026-12-11T19:46:45.926Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.3984715938568115" fixTime="2026-12-11T19:46:45.926Z">42.79174692849483</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27261597843892" lon="152.97100944930858"><ele>41.7</ele><time>2026-12-11T19:47:14.092Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1861894130706787" fixTime="2026-12-11T19:47:14.092Z">41.70743058170788</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.272776534492547" lon="152.97101544729162"><ele>44.1</ele><time>2026-12-11T19:47:48.163Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:47:48.163Z">44.130993838183315</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27307304389498" lon="152.97081982714636"><ele>45.3</ele><time>2026-12-11T19:48:35.059Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:48:35.059Z">45.32769307214063</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27336732967977" lon="152.97072801047426"><ele>45.5</ele><time>2026-12-11T19:49:28.931Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5146827697753906" fixTime="2026-12-11T19:49:28.931Z">45.47174629201836</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27350693627878" lon="152.9705867757719"><ele>47.0</ele><time>2026-12-11T19:49:47.007Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.8114936351776123" fixTime="2026-12-11T19:49:47.007Z">46.9877192293287</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.273594586623016" lon="152.97039574150023"><ele>51.1</ele><time>2026-12-11T19:50:05.104Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:05.104Z">51.118807730106425</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.2736787266286" lon="152.970361859028"><ele>50.6</ele><time>2026-12-11T19:50:13.913Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:13.913Z">50.573219272986066</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27382789091343" lon="152.970637850954"><ele>58.1</ele><time>2026-12-11T19:50:42.038Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:50:42.038Z">58.098279053135734</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.2744595503154" lon="152.97188075739805"><ele>57.7</ele><time>2026-12-11T19:52:47.088Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:52:47.088Z">57.6586560755463</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.274585286442466" lon="152.97200694020216"><ele>57.8</ele><time>2026-12-11T19:53:04.012Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:53:04.012Z">57.753125422335884</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27550468268895" lon="152.9724503768595"><ele>57.2</ele><time>2026-12-11T19:54:35.068Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:54:35.068Z">57.175582361648054</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.275982526581398" lon="152.9724408609703"><ele>54.2</ele><time>2026-12-11T19:55:19.890Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:19.890Z">54.21791781481151</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27603437981849" lon="152.97250081765"><ele>54.0</ele><time>2026-12-11T19:55:37.004Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:55:37.004Z">53.98797921435388</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.276075697682156" lon="152.9728350945689"><ele>55.1</ele><time>2026-12-11T19:56:04.968Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.0" fixTime="2026-12-11T19:56:04.968Z">55.0589717516777</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.276172276001606" lon="152.97301101971507"><ele>55.5</ele><time>2026-12-11T19:56:23.043Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.5349490642547607" fixTime="2026-12-11T19:56:23.043Z">55.4520633955054</birdnet:altitude></extensions></trkpt>
+      <trkpt lat="-27.27614038887524" lon="152.9731867978829"><ele>61.0</ele><time>2026-12-11T19:56:40.595Z</time><extensions><birdnet:altitude reference="wgs84Ellipsoid" accuracyMeters="3.1025991439819336" fixTime="2026-12-11T19:56:40.595Z">60.954761484968714</birdnet:altitude></extensions></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
