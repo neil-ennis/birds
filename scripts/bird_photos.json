@@ -134,5 +134,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pheasant_Coucal_-_AndrewMercer_-_DSC01238.jpg",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "Tachyspiza fasciata": {
+    "image": "images/tachyspiza-fasciata.jpg",
+    "author": "Alan Bell",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tachyspiza_fasciata_-_Alan_Bell_-_698595283.jpeg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   }
 }
