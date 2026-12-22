@@ -148,5 +148,21 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limnodynastes_peronii.jpg",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Vanellus miles": {
+    "image": "images/vanellus-miles.jpg",
+    "position": "center top",
+    "author": "Amos T Fairchild",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vanellus_miles.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "Corvus orru": {
+    "image": "images/corvus-orru.jpg",
+    "position": "center 25%",
+    "author": "John Robert McPherson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torresian_crow_7th_Brigade_Park_Chermside_P1070224.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 }
