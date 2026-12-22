@@ -35,6 +35,9 @@ jobs:
         uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: dist
+      # Pages can briefly miss a just-uploaded artifact. See actions/deploy-pages#451.
+      - name: Wait for Pages artifact visibility
+        run: sleep 60
       - name: Publish site
         id: deployment
         uses: actions/deploy-pages@v5.0.1
