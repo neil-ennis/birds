@@ -141,5 +141,12 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tachyspiza_fasciata_-_Alan_Bell_-_698595283.jpeg",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "Limnodynastes peronii": {
+    "image": "images/limnodynastes-peronii.jpg",
+    "author": "LiquidGhoul at English Wikipedia",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Limnodynastes_peronii.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
   }
 }
